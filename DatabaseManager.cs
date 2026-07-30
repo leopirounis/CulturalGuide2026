@@ -115,7 +115,7 @@ namespace CulturalGuide2026
             }
         }
 
-        // 5. LogHistory: Καταγραφή της σελίδας (φόρμας) που επισκέφθηκε ο χρήστης
+        // 5. LogHistory: Καταγραφή της σελίδας φόρμας που επισκέφθηκε ο χρήστης
         public static void LogHistory(int userId, string formTitle)
         {
             if (userId == -1) return; // Καταγράφει ιστορικό ΜΟΝΟ για εγγεγραμμένους χρήστες
