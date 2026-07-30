@@ -1,6 +1,6 @@
 ﻿namespace CulturalGuide2026
 {
-    partial class Form1
+    partial class MainForm
     {
         /// <summary>
         ///  Required designer variable.
