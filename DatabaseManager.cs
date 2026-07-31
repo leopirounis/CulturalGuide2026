@@ -12,7 +12,7 @@ namespace CulturalGuide2026
         // 1. InitializeDatabase: Ελέγχει αν η βάση είναι προσβάσιμη
         public static void InitializeDatabase()
         {
-            // Το 'using' φροντίζει να κλείσει αυτόματα η σύνδεση με τη βάση όταν τελειώσει το μπλοκ
+            // Το 'using' φροντίζει να κλείσει αυτόματα η σύνδεση με τη βάση όταν τελειώσει το μπλοκ κώδικα
             using (var connection = new SqliteConnection(connectionString))
             {
                 try
@@ -36,7 +36,7 @@ namespace CulturalGuide2026
             {
                 conn.Open();
                 // SQL εντολή: Φέρε το User_id όπου το username και το password ταιριάζουν
-                // Χρησιμοποιούμε παραμέτρους για προστασία από SQL Injection 
+                // Χρησιμοποιούμε παραμέτρους @ για προστασία από SQL Injection 
                 string query = "SELECT User_id FROM UserLogin WHERE Username = @username AND Password = @password";
                 using (var cmd = new SqliteCommand(query, conn))
                 {
@@ -44,7 +44,7 @@ namespace CulturalGuide2026
                     cmd.Parameters.AddWithValue("@username", username);
                     cmd.Parameters.AddWithValue("@password", password);
 
-                    // Το ExecuteScalar φέρνει μόνο ΕΝΑ κελί (το User_id της πρώτης γραμμής)
+                    // Το ExecuteScalar ουσιαστικά ελέγχει αν υπάρχει το User_id (ΜΟΝΟ ΕΝΑ ΚΕΛΙ,εδώ έναν αριθμό) που επιστρέφει η βάση από το παραπάνω query 
                     var result = cmd.ExecuteScalar();
                     if (result != null) // Αν το αποτέλεσμα δεν είναι άδειο (βρέθηκε χρήστης)
                     {
