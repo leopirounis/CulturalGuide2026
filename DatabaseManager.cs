@@ -44,7 +44,7 @@ namespace CulturalGuide2026
                     cmd.Parameters.AddWithValue("@username", username);
                     cmd.Parameters.AddWithValue("@password", password);
 
-                    // Το ExecuteScalar ουσιαστικά ελέγχει αν υπάρχει το User_id (ΜΟΝΟ ΕΝΑ ΚΕΛΙ,εδώ έναν αριθμό) που επιστρέφει η βάση από το παραπάνω query 
+                    // Το ExecuteScalar ουσιαστικά ελέγχει αν υπάρχει το User_id (επιστρέφει ΜΟΝΟ ΕΝΑ ΚΕΛΙ,εδώ έναν αριθμό) που επιστρέφει η βάση από το παραπάνω query 
                     var result = cmd.ExecuteScalar();
                     if (result != null) // Αν το αποτέλεσμα δεν είναι άδειο (βρέθηκε χρήστης)
                     {
@@ -71,7 +71,7 @@ namespace CulturalGuide2026
                     LEFT JOIN Event_type t ON e.Type_id = t.Type_id
                     WHERE 1=1";
 
-                // Χτίσιμο του ερωτήματος δυναμικά: Αν ο χρήστης έδωσε φίλτρο, το προσθέτουμε στο SQL
+                // Χτίσιμο του ερωτήματος δυναμικά: Αν ο χρήστης έδωσε φίλτρο, το προσθέτουμε στο SQL Query
                 if (!string.IsNullOrEmpty(categoryName)) query += " AND t.Type_name = @category";
                 if (!string.IsNullOrEmpty(location)) query += " AND e.Location LIKE @location";
                 if (!string.IsNullOrEmpty(date)) query += " AND e.Date = @date";
@@ -93,7 +93,7 @@ namespace CulturalGuide2026
                     }
                 }
             }
-            return dt; // Επιστρέφει τον γεμάτο πίνακα (η Λουίζα θα τον βάλει στο DataGridView)
+            return dt; // Επιστρέφει τον γεμάτο πίνακα (Θα τον βάλουμε στο DataGridView στο Frontend της Λουίζας)
         }
 
         // 4. AddToFavorites: Προσθήκη εκδήλωσης στα αγαπημένα
@@ -134,7 +134,7 @@ namespace CulturalGuide2026
                     {
                         formId = Convert.ToInt32(result); // Αν βρέθηκε, κρατάμε το Form_id της
                     }
-                    else
+                    else // αυτό το else το έβαλα γιατί δεν έχουμε βάλει στον πίνακα App_Forms εξ αρχής τις φόρμες
                     {
                         // Αν δεν βρέθηκε, την προσθέτουμε στον πίνακα App_Forms
                         // Το 'SELECT last_insert_rowid()' επιστρέφει το ID που μόλις δημιουργήθηκε για αυτή τη φόρμα

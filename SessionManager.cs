@@ -33,7 +33,7 @@
         public static void Logout()
         {
             CurrentRole = UserRole.Guest; // Ο ρόλος επιστρέφει σε Guest
-            CurrentUserId = -1;           // Το ID μηδενίζεται (γίνεται -1)
+            CurrentUserId = -1;           // Το ID γίνεται -1
             CurrentUsername = "Guest";    // Το όνομα επιστρέφει στο "Guest"
         }
     }
