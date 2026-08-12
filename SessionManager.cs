@@ -21,6 +21,13 @@
             CurrentUsername = username;
         }
 
+        public static void ContinueasGuest()
+        {
+            CurrentRole=UserRole.Guest;
+            CurrentUserId = -1;
+            CurrentUsername = "Guest"; 
+        }
+
         public static void Logout()
         {
             CurrentRole = UserRole.Guest;

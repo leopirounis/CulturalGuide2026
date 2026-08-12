@@ -1,6 +1,7 @@
-﻿using System;
+﻿using Microsoft.Data.Sqlite; 
+using System;
 using System.Data;
-using Microsoft.Data.Sqlite; 
+using System.Security.Cryptography;
 
 namespace CulturalGuide2026
 {
@@ -55,6 +56,7 @@ namespace CulturalGuide2026
             using (var conn = new SqliteConnection(connectionString))
             {
                 conn.Open();
+                keyword =keyword?.Trim()??"";
                 string query = @"
                     SELECT e.Event_id, e.Title, t.Type_name as Category, e.Date, e.Time, e.Location, e.Short_description, e.Image_path
                     FROM Events e
@@ -71,7 +73,7 @@ namespace CulturalGuide2026
                     if (!string.IsNullOrEmpty(categoryName)) cmd.Parameters.AddWithValue("@category", categoryName);
                     if (!string.IsNullOrEmpty(location)) cmd.Parameters.AddWithValue("@location", "%" + location + "%");
                     if (!string.IsNullOrEmpty(date)) cmd.Parameters.AddWithValue("@date", date);
-                    if (!string.IsNullOrEmpty(keyword)) cmd.Parameters.AddWithValue("@keyword", "%" + keyword + "%");
+                    if (!string.IsNullOrEmpty(keyword)) cmd.Parameters.AddWithValue("@keyword", "%" + keyword.Trim() + "%");
 
                     using (var reader = cmd.ExecuteReader())
                     {
@@ -81,6 +83,84 @@ namespace CulturalGuide2026
             }
             return dt;
         }
+
+        //fill category combo box
+        public static DataTable GetCategories()
+        {
+            DataTable dt = new DataTable();
+            using (var conn = new SqliteConnection(connectionString))
+            {
+                conn.Open();
+                string query = @"
+                    SELECT  Type_name as Category
+                    FROM Event_type
+                    ;"; 
+                using (var cmd = new SqliteCommand(query, conn))
+                {
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        dt.Load(reader);
+                    }
+                }
+            }
+            return dt;
+        }
+
+        //fill venue combo box
+        public static DataTable GetVenue()
+        {
+            DataTable dt = new DataTable();
+            using (var conn = new SqliteConnection(connectionString))
+            {
+                conn.Open();
+                string query = @"
+                    SELECT DISTINCT Location as Venue
+                    FROM Events
+                    ;";
+                using (var cmd = new SqliteCommand(query, conn))
+                {
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        dt.Load(reader);
+                    }
+                }
+            }
+            return dt;
+        }
+
+        //grab history table columns
+        public static DataTable GetHistoryCols()
+        {
+            DataTable dt = new DataTable();
+            using (var conn = new SqliteConnection(connectionString))
+            {
+                conn.Open();
+                string query = @"
+                    SELECT App_Forms.Title,User_History.Viewed,User_History.Visited_on
+                    FROM User_History JOIN App_Forms ON
+                    User_History.Form_id = App_Forms.Form_id
+                    WHERE 1=0";
+
+                using (var cmd = new SqliteCommand(query, conn))
+                {
+                   
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        dt.Load(reader);
+                    }
+
+
+                }
+                
+
+                
+            }
+            return dt;
+        }
+
+
+
+
 
         // 3. AddToFavorites
         public static void AddToFavorites(int userId, int eventId)
