@@ -35,7 +35,6 @@
             αρχικήΣελίδαToolStripMenuItem = new ToolStripMenuItem();
             εκδηλώσειςToolStripMenuItem = new ToolStripMenuItem();
             όλεςΟιΕκδηλώσειςToolStripMenuItem = new ToolStripMenuItem();
-            προσεχώςToolStripMenuItem = new ToolStripMenuItem();
             αναζήτησηΕκδηλώσεωνToolStripMenuItem = new ToolStripMenuItem();
             πολιτιστικοίΧώροιToolStripMenuItem = new ToolStripMenuItem();
             κηποθέατροΝΚαζαντζάκηςToolStripMenuItem = new ToolStripMenuItem();
@@ -58,29 +57,15 @@
             label2 = new Label();
             category_label = new Label();
             label1 = new Label();
-            tabControl1 = new TabControl();
-            tabPage1 = new TabPage();
-            tomorrowsevents = new DataGridView();
-            dataGridViewTextBoxColumn1 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn2 = new DataGridViewTextBoxColumn();
-            dataGridViewTextBoxColumn3 = new DataGridViewTextBoxColumn();
-            todaysEvents = new DataGridView();
-            today_Title = new DataGridViewTextBoxColumn();
-            today_time = new DataGridViewTextBoxColumn();
-            todayVenue = new DataGridViewTextBoxColumn();
-            label6 = new Label();
-            label5 = new Label();
             tabPage2 = new TabPage();
             SearchResults = new DataGridView();
+            tabControl1 = new TabControl();
             EventsmenuStrip1.SuspendLayout();
             panel1.SuspendLayout();
             searchPanel.SuspendLayout();
-            tabControl1.SuspendLayout();
-            tabPage1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)tomorrowsevents).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)todaysEvents).BeginInit();
             tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)SearchResults).BeginInit();
+            tabControl1.SuspendLayout();
             SuspendLayout();
             // 
             // AboutBtn
@@ -152,7 +137,7 @@
             // 
             // εκδηλώσειςToolStripMenuItem
             // 
-            εκδηλώσειςToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { όλεςΟιΕκδηλώσειςToolStripMenuItem, προσεχώςToolStripMenuItem, αναζήτησηΕκδηλώσεωνToolStripMenuItem });
+            εκδηλώσειςToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { όλεςΟιΕκδηλώσειςToolStripMenuItem, αναζήτησηΕκδηλώσεωνToolStripMenuItem });
             εκδηλώσειςToolStripMenuItem.Name = "εκδηλώσειςToolStripMenuItem";
             εκδηλώσειςToolStripMenuItem.Size = new Size(121, 28);
             εκδηλώσειςToolStripMenuItem.Text = "Εκδηλώσεις";
@@ -163,13 +148,6 @@
             όλεςΟιΕκδηλώσειςToolStripMenuItem.Size = new Size(292, 26);
             όλεςΟιΕκδηλώσειςToolStripMenuItem.Text = "Όλες οι Εκδηλώσεις";
             όλεςΟιΕκδηλώσειςToolStripMenuItem.Click += όλεςΟιΕκδηλώσειςToolStripMenuItem_Click;
-            // 
-            // προσεχώςToolStripMenuItem
-            // 
-            προσεχώςToolStripMenuItem.Name = "προσεχώςToolStripMenuItem";
-            προσεχώςToolStripMenuItem.Size = new Size(292, 26);
-            προσεχώςToolStripMenuItem.Text = "Προσεχώς";
-            προσεχώςToolStripMenuItem.Click += προσεχώςToolStripMenuItem_Click;
             // 
             // αναζήτησηΕκδηλώσεωνToolStripMenuItem
             // 
@@ -395,128 +373,6 @@
             label1.TabIndex = 0;
             label1.Text = "ΑΝΑΖΗΤΗΣΗ";
             // 
-            // tabControl1
-            // 
-            tabControl1.Controls.Add(tabPage1);
-            tabControl1.Controls.Add(tabPage2);
-            tabControl1.Dock = DockStyle.Fill;
-            tabControl1.Location = new Point(310, 30);
-            tabControl1.Margin = new Padding(2);
-            tabControl1.Name = "tabControl1";
-            tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(651, 524);
-            tabControl1.TabIndex = 5;
-            tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
-            // 
-            // tabPage1
-            // 
-            tabPage1.Controls.Add(tomorrowsevents);
-            tabPage1.Controls.Add(todaysEvents);
-            tabPage1.Controls.Add(label6);
-            tabPage1.Controls.Add(label5);
-            tabPage1.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
-            tabPage1.ForeColor = Color.DarkGoldenrod;
-            tabPage1.Location = new Point(4, 29);
-            tabPage1.Margin = new Padding(2);
-            tabPage1.Name = "tabPage1";
-            tabPage1.Padding = new Padding(2);
-            tabPage1.Size = new Size(643, 491);
-            tabPage1.TabIndex = 0;
-            tabPage1.Text = "ΠΡΟΣΕΧΩΣ";
-            tabPage1.UseVisualStyleBackColor = true;
-            // 
-            // tomorrowsevents
-            // 
-            tomorrowsevents.AllowUserToAddRows = false;
-            tomorrowsevents.AllowUserToDeleteRows = false;
-            tomorrowsevents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            tomorrowsevents.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            tomorrowsevents.Columns.AddRange(new DataGridViewColumn[] { dataGridViewTextBoxColumn1, dataGridViewTextBoxColumn2, dataGridViewTextBoxColumn3 });
-            tomorrowsevents.Location = new Point(13, 232);
-            tomorrowsevents.Margin = new Padding(2);
-            tomorrowsevents.Name = "tomorrowsevents";
-            tomorrowsevents.ReadOnly = true;
-            tomorrowsevents.RowHeadersWidth = 82;
-            tomorrowsevents.Size = new Size(546, 161);
-            tomorrowsevents.TabIndex = 3;
-            // 
-            // dataGridViewTextBoxColumn1
-            // 
-            dataGridViewTextBoxColumn1.HeaderText = "Τίτλος";
-            dataGridViewTextBoxColumn1.MinimumWidth = 10;
-            dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
-            dataGridViewTextBoxColumn1.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn2
-            // 
-            dataGridViewTextBoxColumn2.HeaderText = "Ώρα";
-            dataGridViewTextBoxColumn2.MinimumWidth = 10;
-            dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
-            dataGridViewTextBoxColumn2.ReadOnly = true;
-            // 
-            // dataGridViewTextBoxColumn3
-            // 
-            dataGridViewTextBoxColumn3.HeaderText = "Χώρος";
-            dataGridViewTextBoxColumn3.MinimumWidth = 10;
-            dataGridViewTextBoxColumn3.Name = "dataGridViewTextBoxColumn3";
-            dataGridViewTextBoxColumn3.ReadOnly = true;
-            // 
-            // todaysEvents
-            // 
-            todaysEvents.AllowUserToAddRows = false;
-            todaysEvents.AllowUserToDeleteRows = false;
-            todaysEvents.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            todaysEvents.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            todaysEvents.Columns.AddRange(new DataGridViewColumn[] { today_Title, today_time, todayVenue });
-            todaysEvents.Location = new Point(13, 40);
-            todaysEvents.Margin = new Padding(2);
-            todaysEvents.Name = "todaysEvents";
-            todaysEvents.ReadOnly = true;
-            todaysEvents.RowHeadersWidth = 82;
-            todaysEvents.Size = new Size(546, 161);
-            todaysEvents.TabIndex = 2;
-            // 
-            // today_Title
-            // 
-            today_Title.HeaderText = "Τίτλος";
-            today_Title.MinimumWidth = 10;
-            today_Title.Name = "today_Title";
-            today_Title.ReadOnly = true;
-            // 
-            // today_time
-            // 
-            today_time.HeaderText = "Ώρα";
-            today_time.MinimumWidth = 10;
-            today_time.Name = "today_time";
-            today_time.ReadOnly = true;
-            // 
-            // todayVenue
-            // 
-            todayVenue.HeaderText = "Χώρος";
-            todayVenue.MinimumWidth = 10;
-            todayVenue.Name = "todayVenue";
-            todayVenue.ReadOnly = true;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(13, 203);
-            label6.Margin = new Padding(2, 0, 2, 0);
-            label6.Name = "label6";
-            label6.Size = new Size(63, 20);
-            label6.TabIndex = 1;
-            label6.Text = "ΑΥΡΙΟ";
-            // 
-            // label5
-            // 
-            label5.AutoSize = true;
-            label5.Location = new Point(13, 15);
-            label5.Margin = new Padding(2, 0, 2, 0);
-            label5.Name = "label5";
-            label5.Size = new Size(84, 20);
-            label5.TabIndex = 0;
-            label5.Text = "ΣΗΜΕΡΑ";
-            // 
             // tabPage2
             // 
             tabPage2.AutoScroll = true;
@@ -547,6 +403,19 @@
             SearchResults.RowHeadersWidth = 82;
             SearchResults.Size = new Size(639, 487);
             SearchResults.TabIndex = 0;
+            SearchResults.CellClick += SearchResults_CellClick;
+            // 
+            // tabControl1
+            // 
+            tabControl1.Controls.Add(tabPage2);
+            tabControl1.Dock = DockStyle.Fill;
+            tabControl1.Location = new Point(310, 30);
+            tabControl1.Margin = new Padding(2);
+            tabControl1.Name = "tabControl1";
+            tabControl1.SelectedIndex = 0;
+            tabControl1.Size = new Size(651, 524);
+            tabControl1.TabIndex = 5;
+            tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
             // 
             // Events
             // 
@@ -570,13 +439,9 @@
             panel1.PerformLayout();
             searchPanel.ResumeLayout(false);
             searchPanel.PerformLayout();
-            tabControl1.ResumeLayout(false);
-            tabPage1.ResumeLayout(false);
-            tabPage1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)tomorrowsevents).EndInit();
-            ((System.ComponentModel.ISupportInitialize)todaysEvents).EndInit();
             tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)SearchResults).EndInit();
+            tabControl1.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -603,28 +468,16 @@
         private Label category_label;
         private ComboBox comboBox2;
         private TextBox textBox1;
-        private TabControl tabControl1;
-        private TabPage tabPage1;
-        private TabPage tabPage2;
         private ToolStripMenuItem όλεςΟιΕκδηλώσειςToolStripMenuItem;
-        private ToolStripMenuItem προσεχώςToolStripMenuItem;
         private ToolStripMenuItem αναζήτησηΕκδηλώσεωνToolStripMenuItem;
         private Button Searchbtn;
-        private Label label6;
-        private Label label5;
-        private DataGridView todaysEvents;
-        private DataGridViewTextBoxColumn today_Title;
-        private DataGridViewTextBoxColumn today_time;
-        private DataGridViewTextBoxColumn todayVenue;
-        private DataGridView tomorrowsevents;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
-        private DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
         private ToolStripMenuItem αγαπημέναToolStripMenuItem;
         private ToolStripMenuItem ιστορικόToolStripMenuItem;
         private ToolStripMenuItem toolStripMenuItem3;
-        private DataGridView SearchResults;
         private CheckBox chkUseDate;
         private DateTimePicker dateTimePicker1;
+        private TabPage tabPage2;
+        private DataGridView SearchResults;
+        private TabControl tabControl1;
     }
 }

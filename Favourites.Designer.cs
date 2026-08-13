@@ -33,7 +33,7 @@
             buttonspanel = new Panel();
             AboutBtn = new Button();
             ExitBtn = new Button();
-            button4 = new Button();
+            clearfavourites = new Button();
             buttonspanel.SuspendLayout();
             SuspendLayout();
             // 
@@ -46,14 +46,16 @@
             // 
             // flowfavourites
             // 
+            flowfavourites.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             flowfavourites.AutoScroll = true;
             flowfavourites.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            flowfavourites.Dock = DockStyle.Fill;
             flowfavourites.FlowDirection = FlowDirection.TopDown;
             flowfavourites.Location = new Point(0, 0);
+            flowfavourites.Margin = new Padding(2);
             flowfavourites.Name = "flowfavourites";
-            flowfavourites.Size = new Size(1201, 733);
+            flowfavourites.Size = new Size(533, 454);
             flowfavourites.TabIndex = 0;
+            flowfavourites.WrapContents = false;
             // 
             // buttonspanel
             // 
@@ -61,11 +63,12 @@
             buttonspanel.BackColor = Color.Ivory;
             buttonspanel.Controls.Add(AboutBtn);
             buttonspanel.Controls.Add(ExitBtn);
-            buttonspanel.Controls.Add(button4);
+            buttonspanel.Controls.Add(clearfavourites);
             buttonspanel.Dock = DockStyle.Bottom;
-            buttonspanel.Location = new Point(0, 647);
+            buttonspanel.Location = new Point(0, 458);
+            buttonspanel.Margin = new Padding(2);
             buttonspanel.Name = "buttonspanel";
-            buttonspanel.Size = new Size(1201, 86);
+            buttonspanel.Size = new Size(533, 54);
             buttonspanel.TabIndex = 1;
             // 
             // AboutBtn
@@ -73,12 +76,13 @@
             AboutBtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             AboutBtn.BackColor = SystemColors.Info;
             AboutBtn.FlatStyle = FlatStyle.System;
-            AboutBtn.Font = new Font("Manrope Medium", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            AboutBtn.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
             AboutBtn.Image = Properties.Resources.infoButton;
             AboutBtn.ImageAlign = ContentAlignment.MiddleLeft;
-            AboutBtn.Location = new Point(848, 24);
+            AboutBtn.Location = new Point(316, 15);
+            AboutBtn.Margin = new Padding(2);
             AboutBtn.Name = "AboutBtn";
-            AboutBtn.Size = new Size(168, 48);
+            AboutBtn.Size = new Size(103, 30);
             AboutBtn.TabIndex = 12;
             AboutBtn.Text = "About";
             AboutBtn.TextImageRelation = TextImageRelation.ImageBeforeText;
@@ -93,39 +97,43 @@
             ExitBtn.BackColor = Color.MidnightBlue;
             ExitBtn.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 128, 128);
             ExitBtn.FlatStyle = FlatStyle.Flat;
-            ExitBtn.Font = new Font("Manrope Medium", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
+            ExitBtn.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             ExitBtn.ForeColor = Color.Transparent;
-            ExitBtn.Location = new Point(1039, 25);
+            ExitBtn.Location = new Point(427, 14);
+            ExitBtn.Margin = new Padding(2);
             ExitBtn.Name = "ExitBtn";
-            ExitBtn.Size = new Size(126, 49);
+            ExitBtn.Size = new Size(84, 32);
             ExitBtn.TabIndex = 11;
             ExitBtn.Text = "Έξοδος";
             ExitBtn.UseVisualStyleBackColor = false;
             ExitBtn.Click += ExitBtn_Click;
             // 
-            // button4
+            // clearfavourites
             // 
-            button4.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            button4.AutoSize = true;
-            button4.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            button4.Font = new Font("Manrope", 10.875F);
-            button4.ForeColor = Color.DarkGoldenrod;
-            button4.Location = new Point(26, 24);
-            button4.Name = "button4";
-            button4.Padding = new Padding(10, 0, 10, 0);
-            button4.Size = new Size(392, 50);
-            button4.TabIndex = 10;
-            button4.Text = "Καθαρισμός Αγαπημένων";
-            button4.UseVisualStyleBackColor = true;
+            clearfavourites.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            clearfavourites.AutoSize = true;
+            clearfavourites.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            clearfavourites.Font = new Font("Microsoft Sans Serif", 10.875F);
+            clearfavourites.ForeColor = Color.DarkGoldenrod;
+            clearfavourites.Location = new Point(16, 12);
+            clearfavourites.Margin = new Padding(2);
+            clearfavourites.Name = "clearfavourites";
+            clearfavourites.Padding = new Padding(6, 0, 6, 0);
+            clearfavourites.Size = new Size(251, 34);
+            clearfavourites.TabIndex = 10;
+            clearfavourites.Text = "Καθαρισμός Αγαπημένων";
+            clearfavourites.UseVisualStyleBackColor = true;
+            clearfavourites.Click += clearfavourites_Click;
             // 
-            // Fvourites
+            // Favourites
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1201, 733);
+            ClientSize = new Size(533, 512);
             Controls.Add(buttonspanel);
             Controls.Add(flowfavourites);
-            Name = "Fvourites";
+            Margin = new Padding(2);
+            Name = "Favourites";
             Text = "Αγαπημένα";
             buttonspanel.ResumeLayout(false);
             buttonspanel.PerformLayout();
@@ -136,8 +144,8 @@
         private Microsoft.Data.Sqlite.SqliteCommand sqliteCommand1;
         private FlowLayoutPanel flowfavourites;
         private Panel buttonspanel;
-        private Button button4;
         private Button ExitBtn;
         private Button AboutBtn;
+        private Button clearfavourites;
     }
 }

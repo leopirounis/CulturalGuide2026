@@ -23,7 +23,6 @@ namespace CulturalGuide2026
         public Events()
         {
             InitializeComponent();
-            ShowmoreButtonColumn();
             LoadCategories();
             LoadVenues();
         }
@@ -31,31 +30,13 @@ namespace CulturalGuide2026
         public Events(MainForm main)
         {
             InitializeComponent();
-            ShowmoreButtonColumn();
             _main = main;
             LoadCategories();
             LoadVenues();
         }
 
-        private void ShowmoreButtonColumn()
-        {  //για τα αποτελέσματα της αναζήτησης 
-            List<DataGridView> tables = new List<DataGridView>() {
-            todaysEvents,
-            tomorrowsevents
 
-           };
 
-            foreach (var table in tables)
-            {
-                DataGridViewButtonColumn moreColumn = new DataGridViewButtonColumn();
-                moreColumn.Name = "colMore";
-                moreColumn.HeaderText = "Περισσότερα";
-                moreColumn.Text = "Πληροφορίες";
-                moreColumn.UseColumnTextForButtonValue = true;
-                table.Columns.Add(moreColumn);
-
-            }
-        }
 
         private void Events_Load(object sender, EventArgs e)
         {
@@ -70,7 +51,12 @@ namespace CulturalGuide2026
                 αγαπημέναToolStripMenuItem.Visible = true;
                 ιστορικόToolStripMenuItem.Visible = true;
             }
+
+            // --- ΝΕΑ ΠΡΟΣΘΗΚΗ ---
+            // Εμφανίζουμε κατευθείαν το πάνελ αναζήτησης όταν ανοίγει η φόρμα!
+            searchPanel.Visible = true;
         }
+
 
 
         private void toolStripTextBox1_Click(object sender, EventArgs e)
@@ -131,6 +117,18 @@ namespace CulturalGuide2026
             {
                 SearchResults.Columns["Image_path"].Visible = false;
             }
+
+            // Δημιουργεί ένα κουμπί "❤" στον πίνακα αν δεν υπάρχει ήδη
+            if (!SearchResults.Columns.Contains("AddFav"))
+            {
+                DataGridViewButtonColumn btnFav = new DataGridViewButtonColumn();
+                btnFav.Name = "AddFav";
+                btnFav.HeaderText = "Αγαπημένα";
+                btnFav.Text = "❤";
+                btnFav.UseColumnTextForButtonValue = true;
+                SearchResults.Columns.Add(btnFav);
+            }
+
         }
 
         private void Searchbtn_Click(object sender, EventArgs e)
@@ -300,10 +298,7 @@ namespace CulturalGuide2026
             }
         }
 
-        private void προσεχώςToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            tabControl1.SelectedTab = tabPage1;
-        }
+     
 
         private void chkUseDate_CheckedChanged(object sender, EventArgs e)
         {
@@ -335,6 +330,54 @@ namespace CulturalGuide2026
         {
             Application.Exit();
         }
+
+        private void SearchResults_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            // Ελέγχουμε ότι δεν πατήσαμε στην επικεφαλίδα (RowIndex = -1)
+            if (e.RowIndex >= 0)
+            {
+                // ΠΕΡΙΠΤΩΣΗ Α: Πατήσαμε το κουμπί "Αγαπημένα" (AddFav)
+                if (SearchResults.Columns[e.ColumnIndex].Name == "AddFav")
+                {
+                    if (SessionManager.CurrentRole == UserRole.Guest)
+                    {
+                        MessageBox.Show("Πρέπει να συνδεθείτε για να προσθέσετε στα αγαπημένα!");
+                        return;
+                    }
+
+                    int eventId = Convert.ToInt32(SearchResults.Rows[e.RowIndex].Cells["Event_id"].Value);
+
+                    // --- ΝΕΟΣ ΕΛΕΓΧΟΣ: Ρωτάμε τη βάση αν υπάρχει ήδη! ---
+                    if (DatabaseManager.IsAlreadyFavorite(SessionManager.CurrentUserId, eventId))
+                    {
+                        MessageBox.Show("Η εκδήλωση βρίσκεται ήδη στα αγαπημένα σας!", "Ενημέρωση", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return; // Το return διακόπτει τη διαδικασία, άρα αποτρέπει το κρασάρισμα
+                    }
+                    // -----------------------------------------------------
+
+                    DatabaseManager.AddToFavorites(SessionManager.CurrentUserId, eventId);
+                    MessageBox.Show("Η εκδήλωση προστέθηκε στα αγαπημένα!");
+                }
+                // ΠΕΡΙΠΤΩΣΗ Β: Πατήσαμε οπουδήποτε αλλού πάνω στη γραμμή (Παράθυρο Περιγραφής)
+                else
+                {
+                    string title = SearchResults.Rows[e.RowIndex].Cells["Title"].Value.ToString();
+                    string desc = SearchResults.Rows[e.RowIndex].Cells["Short_description"].Value.ToString();
+                    string time = SearchResults.Rows[e.RowIndex].Cells["Time"].Value.ToString();
+                    string location = SearchResults.Rows[e.RowIndex].Cells["Location"].Value.ToString();
+
+                    string infoText = $"Χώρος: {location}\nΏρα: {time}\n\nΠεριγραφή:\n{desc}";
+
+                    MessageBox.Show(infoText, "Πληροφορίες: " + title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+        }
+
+
+
+
+
+
 
     }
 }
