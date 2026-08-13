@@ -30,7 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AboutForm));
             AboutTextBox = new TextBox();
-            exitbtn = new Button();
             returntoStart = new Button();
             SuspendLayout();
             // 
@@ -40,37 +39,25 @@
             AboutTextBox.Enabled = false;
             AboutTextBox.Font = new Font("Segoe UI Semibold", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             AboutTextBox.Location = new Point(0, 0);
+            AboutTextBox.Margin = new Padding(2);
             AboutTextBox.Multiline = true;
             AboutTextBox.Name = "AboutTextBox";
             AboutTextBox.ReadOnly = true;
-            AboutTextBox.Size = new Size(1024, 525);
+            AboutTextBox.Size = new Size(632, 330);
             AboutTextBox.TabIndex = 0;
             AboutTextBox.Text = resources.GetString("AboutTextBox.Text");
             AboutTextBox.TextAlign = HorizontalAlignment.Center;
-            // 
-            // exitbtn
-            // 
-            exitbtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            exitbtn.BackColor = Color.MidnightBlue;
-            exitbtn.Font = new Font("Manrope Medium", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            exitbtn.ForeColor = Color.Transparent;
-            exitbtn.Location = new Point(833, 531);
-            exitbtn.Name = "exitbtn";
-            exitbtn.Size = new Size(172, 64);
-            exitbtn.TabIndex = 1;
-            exitbtn.Text = "Exit";
-            exitbtn.UseVisualStyleBackColor = false;
-            exitbtn.Click += exitbtn_Click;
             // 
             // returntoStart
             // 
             returntoStart.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             returntoStart.FlatStyle = FlatStyle.Popup;
-            returntoStart.Font = new Font("Manrope Medium", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
+            returntoStart.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             returntoStart.ForeColor = Color.DarkGoldenrod;
-            returntoStart.Location = new Point(22, 538);
+            returntoStart.Location = new Point(518, 334);
+            returntoStart.Margin = new Padding(2);
             returntoStart.Name = "returntoStart";
-            returntoStart.Size = new Size(167, 57);
+            returntoStart.Size = new Size(103, 36);
             returntoStart.TabIndex = 10;
             returntoStart.Text = "Πίσω";
             returntoStart.UseVisualStyleBackColor = true;
@@ -78,12 +65,12 @@
             // 
             // AboutForm
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1027, 607);
+            ClientSize = new Size(632, 379);
             Controls.Add(returntoStart);
-            Controls.Add(exitbtn);
             Controls.Add(AboutTextBox);
+            Margin = new Padding(2);
             Name = "AboutForm";
             Text = "Σχετικά με την εφαρμογή";
             ResumeLayout(false);
@@ -93,7 +80,6 @@
         #endregion
 
         private TextBox AboutTextBox;
-        private Button exitbtn;
         private Button returntoStart;
     }
 }

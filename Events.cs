@@ -18,7 +18,7 @@ namespace CulturalGuide2026
         private MainForm _main;
         private VenuesForm venuesForm;
         private HistoryForm historyForm;
-        private Fvourites favsform;
+        private Favourites favsform;
 
         public Events()
         {
@@ -33,7 +33,6 @@ namespace CulturalGuide2026
             InitializeComponent();
             ShowmoreButtonColumn();
             _main = main;
-            Events_Load();
             LoadCategories();
             LoadVenues();
         }
@@ -56,12 +55,11 @@ namespace CulturalGuide2026
                 table.Columns.Add(moreColumn);
 
             }
-
-
         }
 
-        private void Events_Load()
+        private void Events_Load(object sender, EventArgs e)
         {
+            // Ελέγχουμε τον ρόλο από το SessionManager
             if (SessionManager.CurrentRole == UserRole.Guest)
             {
                 αγαπημέναToolStripMenuItem.Visible = false;
@@ -72,10 +70,7 @@ namespace CulturalGuide2026
                 αγαπημέναToolStripMenuItem.Visible = true;
                 ιστορικόToolStripMenuItem.Visible = true;
             }
-
-
         }
-
 
 
         private void toolStripTextBox1_Click(object sender, EventArgs e)
@@ -95,9 +90,7 @@ namespace CulturalGuide2026
                 }
                 SessionManager.Logout();
 
-
             }
-
             _main.Show();
             this.Hide();
         }
@@ -138,35 +131,33 @@ namespace CulturalGuide2026
             {
                 SearchResults.Columns["Image_path"].Visible = false;
             }
-
-
-
-
         }
 
         private void Searchbtn_Click(object sender, EventArgs e)
         {
-            //αναζήτηση
+            // 1. Παίρνουμε τις τιμές από τα πεδία
             string category = comboBox1.SelectedItem?.ToString();
             string venue = comboBox2.SelectedItem?.ToString();
             string keyword = textBox1.Text.Trim();
             string date = null;
-            if (monthCalendar1.SelectionRange != null && monthCalendar1.SelectionStart != DateTime.MinValue)
-            {
-                date = monthCalendar1.SelectionStart.ToString("yyyy-MM-dd");
-            }
-            
-            
 
+            // 2. Ελέγχουμε ΑΝ το CheckBox είναι τσεκαρισμένο
+            if (chkUseDate.Checked)
+            {
+                // Μόνο τότε παίρνουμε την ημερομηνία από το ημερολόγιο
+                date = dateTimePicker1.Value.ToString("yyyy-MM-dd");
+            }
+
+            // 3. Στέλνουμε τα δεδομένα στη βάση
             DataTable results = DatabaseManager.GetFilteredEvents(category, venue, date, keyword);
             SearchResults.DataSource = results;
             FormatResultsGrid();
 
+            // 4. Ενημέρωση χρήστη αν δεν βρεθεί κάτι
             if (results.Rows.Count == 0)
             {
-                MessageBox.Show("Δεν βρέθηκαν αποτελέσματα");
+                MessageBox.Show("Δεν βρέθηκαν αποτελέσματα με αυτά τα κριτήρια.");
             }
-
         }
 
         private void αναζήτησηΕκδηλώσεωνToolStripMenuItem_Click(object sender, EventArgs e)
@@ -235,8 +226,6 @@ namespace CulturalGuide2026
                 venuesForm.Show();
             }
 
-
-
         }
 
 
@@ -288,7 +277,7 @@ namespace CulturalGuide2026
         {
             if (favsform == null || favsform.IsDisposed)
             {
-                favsform = new Fvourites();
+                favsform = new Favourites();
                 favsform.Show();
 
             }
@@ -313,8 +302,40 @@ namespace CulturalGuide2026
 
         private void προσεχώςToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            tabControl1.SelectedTab = tabPage1; 
+            tabControl1.SelectedTab = tabPage1;
         }
+
+        private void chkUseDate_CheckedChanged(object sender, EventArgs e)
+        {
+            // Η μπάρα με τις ημερομηνίες θα εμφανίζεται μόνο αν το κουτάκι είναι τσεκαρισμένο (Checked = true)
+            dateTimePicker1.Visible = chkUseDate.Checked;
+        }
+
+        private void όλεςΟιΕκδηλώσειςToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // 1. Καθαρίζουμε τα φίλτρα της αναζήτησης για να είναι καθαρό το UI
+            comboBox1.SelectedIndex = -1;
+            comboBox2.SelectedIndex = -1;
+            textBox1.Clear();
+            chkUseDate.Checked = false; // Το νέο CheckBox που φτιάξαμε πριν
+
+            // 2. Ζητάμε ΑΠ' ΟΛΕΣ τις εκδηλώσεις από τη βάση (στέλνοντας null στα φίλτρα)
+            DataTable allEvents = DatabaseManager.GetFilteredEvents(null, null, null, null);
+
+            // 3. Συνδέουμε τα δεδομένα με τον πίνακα (DataGridView)
+            SearchResults.DataSource = allEvents;
+            FormatResultsGrid();
+
+            // 4. Ενημερώνουμε το UI για να δείξει το σωστό Tab (ΑΝΑΖΗΤΗΣΗ - ΑΠΟΤΕΛΕΣΜΑΤΑ)
+            tabControl1.SelectedTab = tabPage2;
+            searchPanel.Visible = true;
+        }
+
+        private void Events_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
+        }
+
     }
 }
             

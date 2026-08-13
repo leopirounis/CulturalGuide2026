@@ -11,7 +11,8 @@ namespace CulturalGuide2026
         public MainForm()
         {
             InitializeComponent();
-            images = Directory.GetFiles(@"C:\Users\Louiza\Desktop\Alepis_project\images");
+            string resourcesPath = Path.Combine(Application.StartupPath, "Resources");
+            images = Directory.GetFiles(resourcesPath);
             if (images.Length > 0)
             { SlideShow.Start(); }
             WelcomePanel.Width = 0;
@@ -51,8 +52,6 @@ namespace CulturalGuide2026
             {
                 WelcomePanel.Width = 0;
             }
-
-
         }
 
         private void ExitBtn_Click(object sender, EventArgs e)
@@ -72,7 +71,12 @@ namespace CulturalGuide2026
         {
             var aboutForm = new AboutForm();
             aboutForm.Show();
-            
+
+        }
+
+        private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
         }
     }
 }

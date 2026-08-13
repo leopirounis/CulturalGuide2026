@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace CulturalGuide2026
 {
-    public partial class Fvourites : Form
+    public partial class Favourites : Form
     {
-        public Fvourites()
+        public Favourites()
         {
             InitializeComponent();
         }

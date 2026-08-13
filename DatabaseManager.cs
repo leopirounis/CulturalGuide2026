@@ -151,9 +151,7 @@ namespace CulturalGuide2026
 
 
                 }
-                
-
-                
+        
             }
             return dt;
         }

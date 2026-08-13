@@ -1,6 +1,6 @@
 ﻿namespace CulturalGuide2026
 {
-    partial class Fvourites
+    partial class Favourites
     {
         /// <summary>
         /// Required designer variable.

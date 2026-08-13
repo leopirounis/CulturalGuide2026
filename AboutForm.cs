@@ -15,11 +15,6 @@ namespace CulturalGuide2026
             InitializeComponent();
         }
 
-        private void exitbtn_Click(object sender, EventArgs e)
-        {
-            Application.Exit();
-        }
-
         private void returntoStart_Click(object sender, EventArgs e)
         {
             this.Close();

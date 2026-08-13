@@ -44,9 +44,10 @@
             // 
             loginImage.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             loginImage.Image = Properties.Resources.loginImange;
-            loginImage.Location = new Point(446, 31);
+            loginImage.Location = new Point(274, 19);
+            loginImage.Margin = new Padding(2, 2, 2, 2);
             loginImage.Name = "loginImage";
-            loginImage.Size = new Size(125, 117);
+            loginImage.Size = new Size(77, 73);
             loginImage.SizeMode = PictureBoxSizeMode.StretchImage;
             loginImage.TabIndex = 0;
             loginImage.TabStop = false;
@@ -54,19 +55,21 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(469, 218);
+            label1.Location = new Point(289, 136);
+            label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(0, 32);
+            label1.Size = new Size(0, 20);
             label1.TabIndex = 1;
             // 
             // subtitle2
             // 
             subtitle2.BackColor = Color.Transparent;
-            subtitle2.Font = new Font("Manrope SemiBold", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
+            subtitle2.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             subtitle2.ForeColor = Color.DimGray;
-            subtitle2.Location = new Point(266, 151);
+            subtitle2.Location = new Point(164, 94);
+            subtitle2.Margin = new Padding(2, 0, 2, 0);
             subtitle2.Name = "subtitle2";
-            subtitle2.Size = new Size(512, 231);
+            subtitle2.Size = new Size(315, 144);
             subtitle2.TabIndex = 3;
             subtitle2.Text = "Καλώς ήλθατε στον ψηφιακό πολιτιστικό οδηγό σας";
             subtitle2.TextAlign = ContentAlignment.MiddleCenter;
@@ -74,39 +77,43 @@
             // Username
             // 
             Username.AutoSize = true;
-            Username.Font = new Font("Manrope Medium", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Username.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Username.ForeColor = Color.DarkGoldenrod;
-            Username.Location = new Point(425, 345);
+            Username.Location = new Point(262, 216);
+            Username.Margin = new Padding(2, 0, 2, 0);
             Username.Name = "Username";
-            Username.Size = new Size(146, 37);
+            Username.Size = new Size(94, 20);
             Username.TabIndex = 4;
             Username.Text = "Username";
             // 
             // Password
             // 
             Password.AutoSize = true;
-            Password.Font = new Font("Manrope Medium", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Password.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Password.ForeColor = Color.DarkGoldenrod;
-            Password.Location = new Point(425, 471);
+            Password.Location = new Point(262, 294);
+            Password.Margin = new Padding(2, 0, 2, 0);
             Password.Name = "Password";
-            Password.Size = new Size(137, 37);
+            Password.Size = new Size(91, 20);
             Password.TabIndex = 5;
             Password.Text = "Password";
             // 
             // User_textBox
             // 
-            User_textBox.Location = new Point(356, 398);
+            User_textBox.Location = new Point(219, 249);
+            User_textBox.Margin = new Padding(2, 2, 2, 2);
             User_textBox.Name = "User_textBox";
             User_textBox.PlaceholderText = "Όνομα Χρήστη";
-            User_textBox.Size = new Size(314, 39);
+            User_textBox.Size = new Size(195, 27);
             User_textBox.TabIndex = 6;
             // 
             // Psswrd_textBox
             // 
-            Psswrd_textBox.Location = new Point(356, 522);
+            Psswrd_textBox.Location = new Point(219, 326);
+            Psswrd_textBox.Margin = new Padding(2, 2, 2, 2);
             Psswrd_textBox.Name = "Psswrd_textBox";
             Psswrd_textBox.PlaceholderText = "Ο κωδικός σας";
-            Psswrd_textBox.Size = new Size(314, 39);
+            Psswrd_textBox.Size = new Size(195, 27);
             Psswrd_textBox.TabIndex = 7;
             Psswrd_textBox.UseSystemPasswordChar = true;
             // 
@@ -114,11 +121,12 @@
             // 
             login.BackColor = Color.MidnightBlue;
             login.FlatStyle = FlatStyle.System;
-            login.Font = new Font("Manrope Medium", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
+            login.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             login.ForeColor = SystemColors.ButtonFace;
-            login.Location = new Point(822, 640);
+            login.Location = new Point(506, 400);
+            login.Margin = new Padding(2, 2, 2, 2);
             login.Name = "login";
-            login.Size = new Size(180, 52);
+            login.Size = new Size(111, 32);
             login.TabIndex = 8;
             login.Text = "Είσοδος";
             login.UseVisualStyleBackColor = false;
@@ -127,11 +135,12 @@
             // returntoStart
             // 
             returntoStart.FlatStyle = FlatStyle.Popup;
-            returntoStart.Font = new Font("Manrope Medium", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
+            returntoStart.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             returntoStart.ForeColor = Color.DarkGoldenrod;
-            returntoStart.Location = new Point(25, 640);
+            returntoStart.Location = new Point(15, 400);
+            returntoStart.Margin = new Padding(2, 2, 2, 2);
             returntoStart.Name = "returntoStart";
-            returntoStart.Size = new Size(369, 52);
+            returntoStart.Size = new Size(227, 32);
             returntoStart.TabIndex = 9;
             returntoStart.Text = "Επιστροφή στην Αρχική";
             returntoStart.UseVisualStyleBackColor = true;
@@ -139,10 +148,10 @@
             // 
             // LoginForm
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FloralWhite;
-            ClientSize = new Size(1031, 728);
+            ClientSize = new Size(634, 455);
             Controls.Add(returntoStart);
             Controls.Add(login);
             Controls.Add(Psswrd_textBox);
@@ -152,9 +161,11 @@
             Controls.Add(subtitle2);
             Controls.Add(label1);
             Controls.Add(loginImage);
+            Margin = new Padding(2, 2, 2, 2);
             Name = "LoginForm";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Σύνδεση Χρήστη";
+            FormClosed += LoginForm_FormClosed;
             ((System.ComponentModel.ISupportInitialize)loginImage).EndInit();
             ResumeLayout(false);
             PerformLayout();
