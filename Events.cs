@@ -57,8 +57,6 @@ namespace CulturalGuide2026
             searchPanel.Visible = true;
         }
 
-
-
         private void toolStripTextBox1_Click(object sender, EventArgs e)
         {
 
@@ -297,8 +295,6 @@ namespace CulturalGuide2026
                 searchPanel.Visible = false;
             }
         }
-
-     
 
         private void chkUseDate_CheckedChanged(object sender, EventArgs e)
         {
