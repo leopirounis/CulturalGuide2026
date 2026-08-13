@@ -101,7 +101,7 @@
             buttoncinema.Name = "buttoncinema";
             buttoncinema.Padding = new Padding(6, 0, 6, 0);
             buttoncinema.Size = new Size(259, 34);
-            buttoncinema.TabIndex = 5;
+            buttoncinema.TabIndex = 3;
             buttoncinema.Text = "Κινηματογράφος Βηθλεέμ";
             buttoncinema.UseVisualStyleBackColor = true;
             buttoncinema.Click += buttoncinema_Click;
@@ -117,7 +117,7 @@
             buttonnk.Name = "buttonnk";
             buttonnk.Padding = new Padding(6, 0, 6, 0);
             buttonnk.Size = new Size(286, 34);
-            buttonnk.TabIndex = 4;
+            buttonnk.TabIndex = 0;
             buttonnk.Text = "Κηποθέατρο Ν.Καζαντζάκης";
             buttonnk.UseVisualStyleBackColor = true;
             buttonnk.Click += buttonnk_Click;
@@ -133,7 +133,7 @@
             buttonbeth.Name = "buttonbeth";
             buttonbeth.Padding = new Padding(6, 0, 6, 0);
             buttonbeth.Size = new Size(158, 34);
-            buttonbeth.TabIndex = 3;
+            buttonbeth.TabIndex = 2;
             buttonbeth.Text = "Πύλη Βηθλεέμ";
             buttonbeth.UseVisualStyleBackColor = true;
             buttonbeth.Click += buttonbeth_Click;
@@ -149,7 +149,7 @@
             buttonnh.Name = "buttonnh";
             buttonnh.Padding = new Padding(6, 0, 6, 0);
             buttonnh.Size = new Size(273, 34);
-            buttonnh.TabIndex = 2;
+            buttonnh.TabIndex = 1;
             buttonnh.Text = "Κηποθέατρο Μ.Χατζιδάκης";
             buttonnh.UseVisualStyleBackColor = true;
             buttonnh.Click += buttonnh_Click;
@@ -432,7 +432,7 @@
             button4.Name = "button4";
             button4.Padding = new Padding(6, 0, 6, 0);
             button4.Size = new Size(254, 34);
-            button4.TabIndex = 8;
+            button4.TabIndex = 4;
             button4.Text = "Αναζητήστε Εκδηλώσεις";
             button4.UseVisualStyleBackColor = true;
             button4.Click += button4_Click;

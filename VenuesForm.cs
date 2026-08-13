@@ -84,29 +84,50 @@ namespace CulturalGuide2026
         private void button1_Click(object sender, EventArgs e)
         {
             string venuename = GetVenuename(venuetabs.SelectedIndex);
-            parent.preselectVenue(venuename);
-            parent.Show();
+            if (parent != null)
+            {
+                parent.preselectVenue(venuename);
+                parent.Show();
+                parent.BringToFront();
+            }
+            this.Close();
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
             string venuename = GetVenuename(venuetabs.SelectedIndex);
-            parent.preselectVenue(venuename);
-            parent.Show();
+            if (parent != null)
+            {
+                parent.preselectVenue(venuename);
+                parent.Show();
+                parent.BringToFront();
+            }
+            this.Close();
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
             string venuename = GetVenuename(venuetabs.SelectedIndex);
-            parent.preselectVenue(venuename);
-            parent.Show();
+            if (parent != null)
+            {
+                parent.preselectVenue(venuename);
+                parent.Show();
+                parent.BringToFront();
+            }
+            this.Close();
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
             string venuename = GetVenuename(venuetabs.SelectedIndex);
-            parent.preselectVenue(venuename);
-            parent.Show();
+            if (parent != null)
+            {
+                parent.preselectVenue(venuename);
+                parent.Show();
+                parent.BringToFront();
+            }
+            this.Close();
         }
+
     }
 }
