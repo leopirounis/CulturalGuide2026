@@ -12,11 +12,20 @@ namespace CulturalGuide2026
         {
             InitializeComponent();
             string resourcesPath = Path.Combine(Application.StartupPath, "Resources");
-            images = Directory.GetFiles(resourcesPath);
+
+            // Διαβάζει όλα τα αρχεία του φακέλου
+            string[] allFiles = Directory.GetFiles(resourcesPath);
+
+            // ΝΕΑ ΛΟΓΙΚΗ: Κρατάει μόνο όσα αρχεία ΔΕΝ ονομάζονται "menu.jpg"
+            images = Array.FindAll(allFiles, file => !Path.GetFileName(file).Equals("menu.jpg", StringComparison.OrdinalIgnoreCase));
+
             if (images.Length > 0)
-            { SlideShow.Start(); }
+            {
+                SlideShow.Start();
+            }
             WelcomePanel.Width = 0;
         }
+
 
 
         private void SlideShow_Tick(object sender, EventArgs e)
