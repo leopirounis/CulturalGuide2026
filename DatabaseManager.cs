@@ -128,33 +128,87 @@ namespace CulturalGuide2026
             return dt;
         }
 
-        //grab history table columns
-        public static DataTable GetHistoryCols()
+        // 1. Η ΝΕΑ μέθοδος αποθήκευσης (δέχεται και το SearchTerm)
+        public static void AddHistoryEntry(int userId, int formId, int viewedId = 0, string searchTerm = null)
+        {
+            if (userId <= 0) return;
+
+            using (var conn = new SqliteConnection(connectionString))
+            {
+                conn.Open();
+                // Προσθέσαμε τη στήλη Search_Term
+                string query = @"INSERT INTO User_History (User_id, Form_id, Viewed, Visited_on, Search_Term) 
+                         VALUES (@uid, @fid, @viewed, @date, @search)";
+
+                using (var cmd = new SqliteCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@uid", userId);
+                    cmd.Parameters.AddWithValue("@fid", formId);
+
+                    if (viewedId == 0) cmd.Parameters.AddWithValue("@viewed", DBNull.Value);
+                    else cmd.Parameters.AddWithValue("@viewed", viewedId);
+
+                    cmd.Parameters.AddWithValue("@date", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+
+                    // Αν δεν υπάρχει κείμενο, βάζουμε NULL, αλλιώς βάζουμε το κείμενο αναζήτησης
+                    if (string.IsNullOrEmpty(searchTerm)) cmd.Parameters.AddWithValue("@search", DBNull.Value);
+                    else cmd.Parameters.AddWithValue("@search", searchTerm);
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
+        // 2. Η ΝΕΑ μέθοδος εμφάνισης 
+        public static DataTable GetHistoryCols(int userId)
         {
             DataTable dt = new DataTable();
             using (var conn = new SqliteConnection(connectionString))
             {
                 conn.Open();
+
+                // Η COALESCE διαλέγει αυτόματα: Αν δεν υπάρχει e.Title, δείχνει το uh.Search_Term!
                 string query = @"
-                    SELECT App_Forms.Title,User_History.Viewed,User_History.Visited_on
-                    FROM User_History JOIN App_Forms ON
-                    User_History.Form_id = App_Forms.Form_id
-                    WHERE 1=0";
+                    SELECT 
+                        af.Title AS Form_Name, 
+                        COALESCE(e.Title, uh.Search_Term) AS Event_Title, 
+                        uh.Visited_on 
+                    FROM User_History uh
+                    LEFT JOIN App_Forms af ON uh.Form_id = af.Form_id 
+                    LEFT JOIN Events e ON uh.Viewed = e.Event_id
+                    WHERE uh.User_id = @uid 
+                    ORDER BY uh.Visited_on DESC";
 
                 using (var cmd = new SqliteCommand(query, conn))
                 {
-                   
+                    cmd.Parameters.AddWithValue("@uid", userId);
                     using (var reader = cmd.ExecuteReader())
                     {
                         dt.Load(reader);
                     }
-
-
                 }
-        
             }
             return dt;
         }
+
+
+        // Διαγράφει το ιστορικό του χρήστη
+        public static void ClearHistory(int userId)
+        {
+            using (var conn = new SqliteConnection(connectionString))
+            {
+                conn.Open();
+                // Διορθώθηκε το όνομα του πίνακα
+                string query = "DELETE FROM User_History WHERE User_id = @uid";
+                using (var cmd = new SqliteCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@uid", userId);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
+
 
         // 3. AddToFavorites
         public static void AddToFavorites(int userId, int eventId)
@@ -291,22 +345,7 @@ namespace CulturalGuide2026
             }
         }
 
-        // 5. ClearHistory
-        public static void ClearHistory(int userId)
-        {
-            if (userId == -1) return;
-
-            using (var conn = new SqliteConnection(connectionString))
-            {
-                conn.Open();
-                string query = "DELETE FROM User_History WHERE User_id = @uid;";
-                using (var cmd = new SqliteCommand(query, conn))
-                {
-                    cmd.Parameters.AddWithValue("@uid", userId);
-                    cmd.ExecuteNonQuery();
-                }
-            }
-        }
+        
 
         
 

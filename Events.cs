@@ -154,6 +154,18 @@ namespace CulturalGuide2026
             {
                 MessageBox.Show("Δεν βρέθηκαν αποτελέσματα με αυτά τα κριτήρια.");
             }
+            // --- ΝΕΑ ΠΡΟΣΘΗΚΗ: Φτιάχνουμε το κείμενο για το τι ακριβώς αναζήτησε ---
+            List<string> criteria = new List<string>();
+
+            if (!string.IsNullOrEmpty(keyword)) criteria.Add($"Λέξη: '{keyword}'");
+            if (!string.IsNullOrEmpty(category)) criteria.Add($"Κατ: {category}");
+            if (!string.IsNullOrEmpty(venue)) criteria.Add($"Χώρος: {venue}");
+
+            // Αν διάλεξε φίλτρα τα ενώνουμε με κόμμα, αλλιώς γράφουμε "Όλες οι εκδηλώσεις"
+            string searchDetails = criteria.Count > 0 ? string.Join(", ", criteria) : "Όλες οι εκδηλώσεις";
+
+            // Στέλνουμε στο ιστορικό τη Φόρμα 1 (Αναζήτηση), Εκδήλωση 0, και το Κείμενό μας!
+            DatabaseManager.AddHistoryEntry(SessionManager.CurrentUserId, 1, 0, searchDetails);
         }
 
         private void αναζήτησηΕκδηλώσεωνToolStripMenuItem_Click(object sender, EventArgs e)
@@ -361,6 +373,12 @@ namespace CulturalGuide2026
                     string desc = SearchResults.Rows[e.RowIndex].Cells["Short_description"].Value.ToString();
                     string time = SearchResults.Rows[e.RowIndex].Cells["Time"].Value.ToString();
                     string location = SearchResults.Rows[e.RowIndex].Cells["Location"].Value.ToString();
+
+                    // --- ΝΕΑ ΠΡΟΣΘΗΚΗ: Βρίσκουμε το ID της εκδήλωσης και το γράφουμε στο ιστορικό ---
+                    int clickedEventId = Convert.ToInt32(SearchResults.Rows[e.RowIndex].Cells["Event_id"].Value);
+                    // Το 2 σημαίνει "Προβολή Εκδήλωσης", και το clickedEventId είναι ποια ακριβώς είδε!
+                    DatabaseManager.AddHistoryEntry(SessionManager.CurrentUserId, 2, clickedEventId);
+                    // ---------------------------------------------------------------------------------
 
                     string infoText = $"Χώρος: {location}\nΏρα: {time}\n\nΠεριγραφή:\n{desc}";
 
