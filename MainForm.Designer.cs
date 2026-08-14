@@ -58,7 +58,6 @@
             Welcome.TabIndex = 0;
             Welcome.Text = "Καλώς Ήλθατε  ";
             Welcome.TextAlign = ContentAlignment.TopCenter;
-            Welcome.Click += label1_Click;
             // 
             // Subtitle
             // 
@@ -190,10 +189,10 @@
             menubtn.FlatAppearance.BorderSize = 0;
             menubtn.FlatStyle = FlatStyle.Popup;
             menubtn.Image = Properties.Resources.menu;
-            menubtn.Location = new Point(6, 6);
+            menubtn.Location = new Point(637, 11);
             menubtn.Margin = new Padding(2);
             menubtn.Name = "menubtn";
-            menubtn.Size = new Size(44, 42);
+            menubtn.Size = new Size(74, 57);
             menubtn.TabIndex = 6;
             menubtn.UseVisualStyleBackColor = false;
             menubtn.Click += menubtn_Click;

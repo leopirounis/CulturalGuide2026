@@ -31,7 +31,6 @@
             AboutBtn = new Button();
             ExitBtn = new Button();
             EventsmenuStrip1 = new MenuStrip();
-            toolStripTextBox1 = new ToolStripTextBox();
             αρχικήΣελίδαToolStripMenuItem = new ToolStripMenuItem();
             εκδηλώσειςToolStripMenuItem = new ToolStripMenuItem();
             όλεςΟιΕκδηλώσειςToolStripMenuItem = new ToolStripMenuItem();
@@ -74,7 +73,6 @@
             AboutBtn.BackColor = SystemColors.Info;
             AboutBtn.FlatStyle = FlatStyle.System;
             AboutBtn.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            AboutBtn.Image = Properties.Resources.infoButton;
             AboutBtn.ImageAlign = ContentAlignment.MiddleLeft;
             AboutBtn.Location = new Point(740, 9);
             AboutBtn.Margin = new Padding(2);
@@ -112,21 +110,13 @@
             EventsmenuStrip1.BackColor = Color.Transparent;
             EventsmenuStrip1.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             EventsmenuStrip1.ImageScalingSize = new Size(32, 32);
-            EventsmenuStrip1.Items.AddRange(new ToolStripItem[] { toolStripTextBox1, αρχικήΣελίδαToolStripMenuItem, εκδηλώσειςToolStripMenuItem, πολιτιστικοίΧώροιToolStripMenuItem, αγαπημέναToolStripMenuItem, ιστορικόToolStripMenuItem, toolStripMenuItem3 });
+            EventsmenuStrip1.Items.AddRange(new ToolStripItem[] { αρχικήΣελίδαToolStripMenuItem, εκδηλώσειςToolStripMenuItem, πολιτιστικοίΧώροιToolStripMenuItem, αγαπημέναToolStripMenuItem, ιστορικόToolStripMenuItem, toolStripMenuItem3 });
             EventsmenuStrip1.Location = new Point(0, 0);
             EventsmenuStrip1.Name = "EventsmenuStrip1";
             EventsmenuStrip1.Padding = new Padding(4, 1, 0, 1);
             EventsmenuStrip1.Size = new Size(961, 30);
             EventsmenuStrip1.TabIndex = 2;
             EventsmenuStrip1.Text = "menuStrip1";
-            // 
-            // toolStripTextBox1
-            // 
-            toolStripTextBox1.Name = "toolStripTextBox1";
-            toolStripTextBox1.ReadOnly = true;
-            toolStripTextBox1.Size = new Size(217, 28);
-            toolStripTextBox1.Text = "Φεστιβάλ Ηράκλειου 2026";
-            toolStripTextBox1.Click += toolStripTextBox1_Click;
             // 
             // αρχικήΣελίδαToolStripMenuItem
             // 
@@ -453,7 +443,6 @@
         private ToolStripMenuItem αρχικήΣελίδαToolStripMenuItem;
         private ToolStripMenuItem εκδηλώσειςToolStripMenuItem;
         private ToolStripMenuItem πολιτιστικοίΧώροιToolStripMenuItem;
-        private ToolStripTextBox toolStripTextBox1;
         private ToolStripMenuItem κηποθέατροΝΚαζαντζάκηςToolStripMenuItem;
         private ToolStripMenuItem κηποθέατροΜάνοςΧατζιδάκηςToolStripMenuItem;
         private ToolStripMenuItem πύληΒηθλεέμToolStripMenuItem;

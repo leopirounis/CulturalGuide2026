@@ -139,9 +139,6 @@
   <data name="Χατζιδάκις" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Χατζιδάκις.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="infoButton" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\infoButton.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="cinema_vithleemHer" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\cinema_vithleemHer.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>

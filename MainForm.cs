@@ -18,10 +18,6 @@ namespace CulturalGuide2026
             WelcomePanel.Width = 0;
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void SlideShow_Tick(object sender, EventArgs e)
         {

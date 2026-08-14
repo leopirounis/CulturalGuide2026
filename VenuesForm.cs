@@ -55,8 +55,9 @@ namespace CulturalGuide2026
         {
             var abt = new AboutForm();
             abt.Show();
-            this.Close();
         }
+
+
 
         //Κλείνουμε την εφαρμογή 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
@@ -64,7 +65,7 @@ namespace CulturalGuide2026
             Application.Exit();
         }
 
-        //αντιστηχία ονομάτων με tabs
+        //αντιστοιχία ονομάτων με tabs
 
         private string GetVenuename(int index)
         {

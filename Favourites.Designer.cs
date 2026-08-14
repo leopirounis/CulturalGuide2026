@@ -77,7 +77,6 @@
             AboutBtn.BackColor = SystemColors.Info;
             AboutBtn.FlatStyle = FlatStyle.System;
             AboutBtn.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            AboutBtn.Image = Properties.Resources.infoButton;
             AboutBtn.ImageAlign = ContentAlignment.MiddleLeft;
             AboutBtn.Location = new Point(316, 15);
             AboutBtn.Margin = new Padding(2);
