@@ -320,7 +320,7 @@ namespace CulturalGuide2026
             comboBox1.SelectedIndex = -1;
             comboBox2.SelectedIndex = -1;
             textBox1.Clear();
-            chkUseDate.Checked = false; // Το νέο CheckBox που φτιάξαμε πριν
+            chkUseDate.Checked = false; // Το νέο CheckBox 
 
             // 2. Ζητάμε ΑΠ' ΟΛΕΣ τις εκδηλώσεις από τη βάση (στέλνοντας null στα φίλτρα)
             DataTable allEvents = DatabaseManager.GetFilteredEvents(null, null, null, null);

@@ -16,8 +16,8 @@ namespace CulturalGuide2026
             // Διαβάζει όλα τα αρχεία του φακέλου
             string[] allFiles = Directory.GetFiles(resourcesPath);
 
-            // ΝΕΑ ΛΟΓΙΚΗ: Κρατάει μόνο όσα αρχεία ΔΕΝ ονομάζονται "menu.jpg"
-            images = Array.FindAll(allFiles, file => !Path.GetFileName(file).Equals("menu.jpg", StringComparison.OrdinalIgnoreCase));
+            // ΝΕΑ ΛΟΓΙΚΗ: Κρατάει μόνο όσα αρχεία ΔΕΝ ονομάζονται "menu.png"
+            images = Array.FindAll(allFiles, file => !Path.GetFileName(file).Equals("menu.png", StringComparison.OrdinalIgnoreCase));
 
             if (images.Length > 0)
             {

@@ -198,7 +198,6 @@ namespace CulturalGuide2026
             using (var conn = new SqliteConnection(connectionString))
             {
                 conn.Open();
-                // Διορθώθηκε το όνομα του πίνακα
                 string query = "DELETE FROM User_History WHERE User_id = @uid";
                 using (var cmd = new SqliteCommand(query, conn))
                 {

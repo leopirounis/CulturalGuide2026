@@ -36,12 +36,14 @@
             // logoutconf
             // 
             logoutconf.BorderStyle = BorderStyle.None;
-            logoutconf.Font = new Font("Manrope Medium", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 161);
+            logoutconf.Font = new Font("Microsoft Sans Serif", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 161);
             logoutconf.ForeColor = SystemColors.Desktop;
-            logoutconf.Location = new Point(84, 175);
+            logoutconf.Location = new Point(7, 107);
+            logoutconf.Margin = new Padding(2, 2, 2, 2);
+            logoutconf.Multiline = true;
             logoutconf.Name = "logoutconf";
             logoutconf.ReadOnly = true;
-            logoutconf.Size = new Size(605, 44);
+            logoutconf.Size = new Size(474, 44);
             logoutconf.TabIndex = 0;
             logoutconf.Text = "Θέλετε να εξέλθετε από την Εφαρμογή; ";
             logoutconf.TextAlign = HorizontalAlignment.Center;
@@ -54,9 +56,10 @@
             LogoutBtn.FlatAppearance.MouseOverBackColor = Color.Linen;
             LogoutBtn.FlatStyle = FlatStyle.Flat;
             LogoutBtn.ForeColor = Color.Transparent;
-            LogoutBtn.Location = new Point(532, 380);
+            LogoutBtn.Location = new Point(327, 238);
+            LogoutBtn.Margin = new Padding(2, 2, 2, 2);
             LogoutBtn.Name = "LogoutBtn";
-            LogoutBtn.Size = new Size(237, 46);
+            LogoutBtn.Size = new Size(146, 29);
             LogoutBtn.TabIndex = 4;
             LogoutBtn.Text = "Logout";
             LogoutBtn.UseVisualStyleBackColor = false;
@@ -67,11 +70,12 @@
             CancelBtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             CancelBtn.BackColor = Color.Snow;
             CancelBtn.FlatStyle = FlatStyle.Popup;
-            CancelBtn.Font = new Font("Manrope", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 161);
+            CancelBtn.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 161);
             CancelBtn.ForeColor = Color.Black;
-            CancelBtn.Location = new Point(12, 371);
+            CancelBtn.Location = new Point(7, 232);
+            CancelBtn.Margin = new Padding(2, 2, 2, 2);
             CancelBtn.Name = "CancelBtn";
-            CancelBtn.Size = new Size(360, 55);
+            CancelBtn.Size = new Size(222, 34);
             CancelBtn.TabIndex = 5;
             CancelBtn.Text = "Cancel";
             CancelBtn.UseVisualStyleBackColor = false;
@@ -79,13 +83,14 @@
             // 
             // LogoutConfirm
             // 
-            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImageLayout = ImageLayout.None;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(492, 281);
             Controls.Add(CancelBtn);
             Controls.Add(LogoutBtn);
             Controls.Add(logoutconf);
+            Margin = new Padding(2, 2, 2, 2);
             Name = "LogoutConfirm";
             Text = "LogoutConfirm";
             ResumeLayout(false);

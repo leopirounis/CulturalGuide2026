@@ -76,7 +76,7 @@
             // 
             subtitle2.BackColor = Color.Transparent;
             subtitle2.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
-            subtitle2.ForeColor = Color.Transparent;
+            subtitle2.ForeColor = Color.White;
             subtitle2.Location = new Point(81, 218);
             subtitle2.Margin = new Padding(2, 0, 2, 0);
             subtitle2.Name = "subtitle2";
