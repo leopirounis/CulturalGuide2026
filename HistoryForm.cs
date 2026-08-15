@@ -137,7 +137,14 @@ namespace CulturalGuide2026
 
         private void αποθήκευσηToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            
+
+        }
+
+        private void βοήθειαToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+            HelpForm help = new HelpForm();
+            help.ShowDialog();
         }
     }
 }

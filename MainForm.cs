@@ -83,5 +83,12 @@ namespace CulturalGuide2026
         {
             Application.Exit();
         }
+
+        private void HelpButton_Click(object sender, EventArgs e)
+        {
+
+            HelpForm help = new HelpForm();
+            help.ShowDialog();
+        }
     }
 }

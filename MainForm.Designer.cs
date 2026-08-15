@@ -151,6 +151,7 @@
             HelpButton.TabIndex = 1;
             HelpButton.Text = "Help";
             HelpButton.UseVisualStyleBackColor = false;
+            HelpButton.Click += HelpButton_Click;
             // 
             // Aboutbtn
             // 

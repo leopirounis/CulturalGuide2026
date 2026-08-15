@@ -54,8 +54,9 @@
             // βοήθειαToolStripMenuItem
             // 
             βοήθειαToolStripMenuItem.Name = "βοήθειαToolStripMenuItem";
-            βοήθειαToolStripMenuItem.Size = new Size(91, 24);
-            βοήθειαToolStripMenuItem.Text = "Βοήθεια";
+            βοήθειαToolStripMenuItem.Size = new Size(62, 24);
+            βοήθειαToolStripMenuItem.Text = "Help";
+            βοήθειαToolStripMenuItem.Click += βοήθειαToolStripMenuItem_Click;
             // 
             // visitedforms
             // 
@@ -65,7 +66,7 @@
             visitedforms.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             visitedforms.Dock = DockStyle.Fill;
             visitedforms.Location = new Point(0, 26);
-            visitedforms.Margin = new Padding(2, 2, 2, 2);
+            visitedforms.Margin = new Padding(2);
             visitedforms.Name = "visitedforms";
             visitedforms.RowHeadersWidth = 82;
             visitedforms.Size = new Size(654, 261);
@@ -82,7 +83,7 @@
             ExitBtn.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             ExitBtn.ForeColor = Color.Transparent;
             ExitBtn.Location = new Point(549, 15);
-            ExitBtn.Margin = new Padding(2, 2, 2, 2);
+            ExitBtn.Margin = new Padding(2);
             ExitBtn.Name = "ExitBtn";
             ExitBtn.Size = new Size(84, 32);
             ExitBtn.TabIndex = 2;
@@ -98,7 +99,7 @@
             button4.Font = new Font("Microsoft Sans Serif", 10.875F);
             button4.ForeColor = Color.DarkGoldenrod;
             button4.Location = new Point(7, 13);
-            button4.Margin = new Padding(2, 2, 2, 2);
+            button4.Margin = new Padding(2);
             button4.Name = "button4";
             button4.Padding = new Padding(6, 0, 6, 0);
             button4.Size = new Size(224, 34);
@@ -114,7 +115,7 @@
             historypanel.Controls.Add(ExitBtn);
             historypanel.Dock = DockStyle.Bottom;
             historypanel.Location = new Point(0, 287);
-            historypanel.Margin = new Padding(2, 2, 2, 2);
+            historypanel.Margin = new Padding(2);
             historypanel.Name = "historypanel";
             historypanel.Size = new Size(654, 54);
             historypanel.TabIndex = 1;
@@ -128,7 +129,7 @@
             Controls.Add(historypanel);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             Name = "HistoryForm";
             Text = "Ιστορικό Πλοήγησης";
             Load += HistoryForm_Load;
