@@ -387,12 +387,11 @@ namespace CulturalGuide2026
             }
         }
 
-
-
-
-
-
-
+        private void HelpBtn_Click_1(object sender, EventArgs e)
+        {
+            HelpForm help = new HelpForm();
+            help.ShowDialog(); // Το ShowDialog την ανοίγει σαν pop-up που πρέπει να κλείσεις για να πας αλλού
+        }
     }
 }
             

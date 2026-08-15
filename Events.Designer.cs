@@ -42,7 +42,7 @@
             θερινόςΚινηματογράφοςΒηθλεέμToolStripMenuItem = new ToolStripMenuItem();
             αγαπημέναToolStripMenuItem = new ToolStripMenuItem();
             ιστορικόToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem3 = new ToolStripMenuItem();
+            HelpBtn = new ToolStripMenuItem();
             panel1 = new Panel();
             LoginBtn = new Button();
             searchPanel = new Panel();
@@ -110,7 +110,7 @@
             EventsmenuStrip1.BackColor = Color.Transparent;
             EventsmenuStrip1.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             EventsmenuStrip1.ImageScalingSize = new Size(32, 32);
-            EventsmenuStrip1.Items.AddRange(new ToolStripItem[] { αρχικήΣελίδαToolStripMenuItem, εκδηλώσειςToolStripMenuItem, πολιτιστικοίΧώροιToolStripMenuItem, αγαπημέναToolStripMenuItem, ιστορικόToolStripMenuItem, toolStripMenuItem3 });
+            EventsmenuStrip1.Items.AddRange(new ToolStripItem[] { αρχικήΣελίδαToolStripMenuItem, εκδηλώσειςToolStripMenuItem, πολιτιστικοίΧώροιToolStripMenuItem, αγαπημέναToolStripMenuItem, ιστορικόToolStripMenuItem, HelpBtn });
             EventsmenuStrip1.Location = new Point(0, 0);
             EventsmenuStrip1.Name = "EventsmenuStrip1";
             EventsmenuStrip1.Padding = new Padding(4, 1, 0, 1);
@@ -195,11 +195,12 @@
             ιστορικόToolStripMenuItem.Text = "Ιστορικό";
             ιστορικόToolStripMenuItem.Click += ιστορικόToolStripMenuItem_Click;
             // 
-            // toolStripMenuItem3
+            // HelpBtn
             // 
-            toolStripMenuItem3.Name = "toolStripMenuItem3";
-            toolStripMenuItem3.Size = new Size(62, 28);
-            toolStripMenuItem3.Text = "Help";
+            HelpBtn.Name = "HelpBtn";
+            HelpBtn.Size = new Size(62, 28);
+            HelpBtn.Text = "Help";
+            HelpBtn.Click += HelpBtn_Click_1;
             // 
             // panel1
             // 
@@ -462,7 +463,7 @@
         private Button Searchbtn;
         private ToolStripMenuItem αγαπημέναToolStripMenuItem;
         private ToolStripMenuItem ιστορικόToolStripMenuItem;
-        private ToolStripMenuItem toolStripMenuItem3;
+        private ToolStripMenuItem HelpBtn;
         private CheckBox chkUseDate;
         private DateTimePicker dateTimePicker1;
         private TabPage tabPage2;
