@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Events));
             AboutBtn = new Button();
             ExitBtn = new Button();
             EventsmenuStrip1 = new MenuStrip();
@@ -46,9 +47,9 @@
             panel1 = new Panel();
             LoginBtn = new Button();
             searchPanel = new Panel();
+            Searchbtn = new Button();
             dateTimePicker1 = new DateTimePicker();
             chkUseDate = new CheckBox();
-            Searchbtn = new Button();
             textBox1 = new TextBox();
             comboBox2 = new ComboBox();
             comboBox1 = new ComboBox();
@@ -59,12 +60,16 @@
             tabPage2 = new TabPage();
             SearchResults = new DataGridView();
             tabControl1 = new TabControl();
+            tabPage1 = new TabPage();
+            label5 = new Label();
+            label4 = new Label();
             EventsmenuStrip1.SuspendLayout();
             panel1.SuspendLayout();
             searchPanel.SuspendLayout();
             tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)SearchResults).BeginInit();
             tabControl1.SuspendLayout();
+            tabPage1.SuspendLayout();
             SuspendLayout();
             // 
             // AboutBtn
@@ -74,7 +79,7 @@
             AboutBtn.FlatStyle = FlatStyle.System;
             AboutBtn.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
             AboutBtn.ImageAlign = ContentAlignment.MiddleLeft;
-            AboutBtn.Location = new Point(740, 9);
+            AboutBtn.Location = new Point(736, 7);
             AboutBtn.Margin = new Padding(2);
             AboutBtn.Name = "AboutBtn";
             AboutBtn.Size = new Size(103, 30);
@@ -236,9 +241,9 @@
             // 
             searchPanel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             searchPanel.BackColor = Color.Transparent;
+            searchPanel.Controls.Add(Searchbtn);
             searchPanel.Controls.Add(dateTimePicker1);
             searchPanel.Controls.Add(chkUseDate);
-            searchPanel.Controls.Add(Searchbtn);
             searchPanel.Controls.Add(textBox1);
             searchPanel.Controls.Add(comboBox2);
             searchPanel.Controls.Add(comboBox1);
@@ -254,6 +259,23 @@
             searchPanel.Size = new Size(310, 524);
             searchPanel.TabIndex = 4;
             searchPanel.Visible = false;
+            // 
+            // Searchbtn
+            // 
+            Searchbtn.AutoSize = true;
+            Searchbtn.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            Searchbtn.DialogResult = DialogResult.Cancel;
+            Searchbtn.Font = new Font("Microsoft Sans Serif", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Searchbtn.ForeColor = Color.MidnightBlue;
+            Searchbtn.Location = new Point(8, 405);
+            Searchbtn.Margin = new Padding(2);
+            Searchbtn.Name = "Searchbtn";
+            Searchbtn.Padding = new Padding(6, 0, 6, 0);
+            Searchbtn.Size = new Size(250, 32);
+            Searchbtn.TabIndex = 12;
+            Searchbtn.Text = "Αναζητήστε Εκδηλώσεις";
+            Searchbtn.UseVisualStyleBackColor = true;
+            Searchbtn.Click += Searchbtn_Click_1;
             // 
             // dateTimePicker1
             // 
@@ -275,18 +297,6 @@
             chkUseDate.Text = "ΑΝΑΖΗΤΗΣΗ ΜΕ ΗΜΕΡΟΜΗΝΙΑ";
             chkUseDate.UseVisualStyleBackColor = true;
             chkUseDate.CheckedChanged += chkUseDate_CheckedChanged;
-            // 
-            // Searchbtn
-            // 
-            Searchbtn.Font = new Font("Microsoft Sans Serif", 8.999999F, FontStyle.Bold, GraphicsUnit.Point, 161);
-            Searchbtn.Location = new Point(7, 376);
-            Searchbtn.Margin = new Padding(2);
-            Searchbtn.Name = "Searchbtn";
-            Searchbtn.Size = new Size(270, 102);
-            Searchbtn.TabIndex = 9;
-            Searchbtn.Text = "Αναζήτηση";
-            Searchbtn.UseVisualStyleBackColor = true;
-            Searchbtn.Click += Searchbtn_Click;
             // 
             // textBox1
             // 
@@ -398,6 +408,7 @@
             // 
             // tabControl1
             // 
+            tabControl1.Controls.Add(tabPage1);
             tabControl1.Controls.Add(tabPage2);
             tabControl1.Dock = DockStyle.Fill;
             tabControl1.Location = new Point(310, 30);
@@ -407,6 +418,38 @@
             tabControl1.Size = new Size(651, 524);
             tabControl1.TabIndex = 5;
             tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
+            // 
+            // tabPage1
+            // 
+            tabPage1.Controls.Add(label5);
+            tabPage1.Controls.Add(label4);
+            tabPage1.Location = new Point(4, 29);
+            tabPage1.Name = "tabPage1";
+            tabPage1.Size = new Size(643, 491);
+            tabPage1.TabIndex = 2;
+            tabPage1.Text = "ΚΑΛΩΣΟΡΙΣΜΑ";
+            tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // label5
+            // 
+            label5.Font = new Font("Segoe UI", 15F);
+            label5.ForeColor = Color.MidnightBlue;
+            label5.Location = new Point(3, 157);
+            label5.Name = "label5";
+            label5.Size = new Size(967, 323);
+            label5.TabIndex = 1;
+            label5.Text = resources.GetString("label5.Text");
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label4.ForeColor = Color.MidnightBlue;
+            label4.Location = new Point(1, 15);
+            label4.Name = "label4";
+            label4.Size = new Size(833, 41);
+            label4.TabIndex = 0;
+            label4.Text = "Καλώς ήρθατε στον Πολιτιστικό Οδηγό Ηρακλείου 2026!";
             // 
             // Events
             // 
@@ -433,6 +476,8 @@
             tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)SearchResults).EndInit();
             tabControl1.ResumeLayout(false);
+            tabPage1.ResumeLayout(false);
+            tabPage1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -469,5 +514,8 @@
         private TabPage tabPage2;
         private DataGridView SearchResults;
         private TabControl tabControl1;
+        private TabPage tabPage1;
+        private Label label4;
+        private Label label5;
     }
 }

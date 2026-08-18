@@ -228,7 +228,7 @@
             button1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             button1.Font = new Font("Microsoft Sans Serif", 10.875F);
             button1.ForeColor = Color.DarkGoldenrod;
-            button1.Location = new Point(369, 457);
+            button1.Location = new Point(5, 508);
             button1.Margin = new Padding(2);
             button1.Name = "button1";
             button1.Padding = new Padding(6, 0, 6, 0);

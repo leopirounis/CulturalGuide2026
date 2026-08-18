@@ -3,13 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.DirectoryServices;
 using System.Drawing;
-using System.Reflection.Metadata.Ecma335;
-using System.Text;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
-
 
 namespace CulturalGuide2026
 {
@@ -35,9 +30,6 @@ namespace CulturalGuide2026
             LoadVenues();
         }
 
-
-
-
         private void Events_Load(object sender, EventArgs e)
         {
             // Ελέγχουμε τον ρόλο από το SessionManager
@@ -52,9 +44,9 @@ namespace CulturalGuide2026
                 ιστορικόToolStripMenuItem.Visible = true;
             }
 
-            // --- ΝΕΑ ΠΡΟΣΘΗΚΗ ---
-            // Εμφανίζουμε κατευθείαν το πάνελ αναζήτησης όταν ανοίγει η φόρμα!
-            searchPanel.Visible = true;
+            // --- ΑΛΛΑΓΗ: Επιλογή του Tab Καλωσορίσματος και απόκρυψη του searchPanel ---
+            tabControl1.SelectedTab = tabPage1; // Επιλέγει το Καλωσόρισμα
+            searchPanel.Visible = false;        // Κρύβει το πάνελ αναζήτησης αρχικά
         }
 
         private void toolStripTextBox1_Click(object sender, EventArgs e)
@@ -73,7 +65,6 @@ namespace CulturalGuide2026
                     return;
                 }
                 SessionManager.Logout();
-
             }
             _main.Show();
             this.Hide();
@@ -81,7 +72,6 @@ namespace CulturalGuide2026
 
         private void FormatResultsGrid()
         {
-            //για τη σωστή εμφάνιση του πίνακα 
             if (SearchResults.Columns.Contains("Title"))
             {
                 SearchResults.Columns["Title"].HeaderText = "Τίτλος";
@@ -93,7 +83,6 @@ namespace CulturalGuide2026
             if (SearchResults.Columns.Contains("Time"))
             {
                 SearchResults.Columns["Time"].HeaderText = "Ώρα";
-
             }
             if (SearchResults.Columns.Contains("Location"))
             {
@@ -126,51 +115,10 @@ namespace CulturalGuide2026
                 btnFav.UseColumnTextForButtonValue = true;
                 SearchResults.Columns.Add(btnFav);
             }
-
-        }
-
-        private void Searchbtn_Click(object sender, EventArgs e)
-        {
-            // 1. Παίρνουμε τις τιμές από τα πεδία
-            string category = comboBox1.SelectedItem?.ToString();
-            string venue = comboBox2.SelectedItem?.ToString();
-            string keyword = textBox1.Text.Trim();
-            string date = null;
-
-            // 2. Ελέγχουμε ΑΝ το CheckBox είναι τσεκαρισμένο
-            if (chkUseDate.Checked)
-            {
-                // Μόνο τότε παίρνουμε την ημερομηνία από το ημερολόγιο
-                date = dateTimePicker1.Value.ToString("yyyy-MM-dd");
-            }
-
-            // 3. Στέλνουμε τα δεδομένα στη βάση
-            DataTable results = DatabaseManager.GetFilteredEvents(category, venue, date, keyword);
-            SearchResults.DataSource = results;
-            FormatResultsGrid();
-
-            // 4. Ενημέρωση χρήστη αν δεν βρεθεί κάτι
-            if (results.Rows.Count == 0)
-            {
-                MessageBox.Show("Δεν βρέθηκαν αποτελέσματα με αυτά τα κριτήρια.");
-            }
-            // --- ΝΕΑ ΠΡΟΣΘΗΚΗ: Φτιάχνουμε το κείμενο για το τι ακριβώς αναζήτησε ---
-            List<string> criteria = new List<string>();
-
-            if (!string.IsNullOrEmpty(keyword)) criteria.Add($"Λέξη: '{keyword}'");
-            if (!string.IsNullOrEmpty(category)) criteria.Add($"Κατ: {category}");
-            if (!string.IsNullOrEmpty(venue)) criteria.Add($"Χώρος: {venue}");
-
-            // Αν διάλεξε φίλτρα τα ενώνουμε με κόμμα, αλλιώς γράφουμε "Όλες οι εκδηλώσεις"
-            string searchDetails = criteria.Count > 0 ? string.Join(", ", criteria) : "Όλες οι εκδηλώσεις";
-
-            // Στέλνουμε στο ιστορικό τη Φόρμα 1 (Αναζήτηση), Εκδήλωση 0, και το Κείμενό μας!
-            DatabaseManager.AddHistoryEntry(SessionManager.CurrentUserId, 1, 0, searchDetails);
         }
 
         private void αναζήτησηΕκδηλώσεωνToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            searchPanel.Visible = true;
             tabControl1.SelectedTab = tabPage2;
         }
 
@@ -193,7 +141,7 @@ namespace CulturalGuide2026
         }
 
         private void LoadCategories()
-        {   //Εισάγει τις κατηγορίες στο combobox από τη βάση
+        {
             var dt = DatabaseManager.GetCategories();
             comboBox1.Items.Clear();
 
@@ -202,12 +150,10 @@ namespace CulturalGuide2026
                 comboBox1.Items.Add(row["Category"].ToString());
             }
             comboBox1.SelectedIndex = -1;
-
         }
 
         private void LoadVenues()
         {
-            //Εισάγει τους χώρους πολιτισμού στο combobox από τη βάση 
             var dt = DatabaseManager.GetVenue();
             comboBox2.Items.Clear();
 
@@ -216,31 +162,25 @@ namespace CulturalGuide2026
                 comboBox2.Items.Add(row["Venue"].ToString());
             }
             comboBox2.SelectedIndex = -1;
-
         }
 
-        //Για να ανοίξουν οι χώροι πολιτισμού
         private void OpenVenueTab(int tabIndex)
         {
             if (venuesForm == null || venuesForm.IsDisposed)
             {
                 venuesForm = new VenuesForm(this, tabIndex);
                 venuesForm.Show();
-
             }
             else
             {
                 venuesForm.SelectedTab(tabIndex);
                 venuesForm.Show();
             }
-
         }
-
 
         private void κηποθέατροΝΚαζαντζάκηςToolStripMenuItem_Click(object sender, EventArgs e)
         {
             OpenVenueTab(0);
-
         }
 
         private void κηποθέατροΜάνοςΧατζιδάκηςToolStripMenuItem_Click(object sender, EventArgs e)
@@ -257,12 +197,11 @@ namespace CulturalGuide2026
         {
             OpenVenueTab(3);
         }
-        //Γρήγορη επιλογή χώρου εκδηλώσεων μέσα από την VenuesForm
+
         public void preselectVenue(string venueName)
         {
             comboBox2.SelectedItem = venueName;
             tabControl1.SelectedTab = tabPage2;
-            searchPanel.Visible = true;
         }
 
         private void ιστορικόToolStripMenuItem_Click(object sender, EventArgs e)
@@ -272,12 +211,10 @@ namespace CulturalGuide2026
                 historyForm = new HistoryForm(_main);
                 historyForm.Owner = this;
                 historyForm.Show();
-
             }
             else
             {
                 historyForm.Show();
-
             }
         }
 
@@ -287,15 +224,14 @@ namespace CulturalGuide2026
             {
                 favsform = new Favourites();
                 favsform.Show();
-
             }
             else
             {
                 favsform.Show();
-
             }
         }
 
+        // --- Διαχείριση εμφάνισης SearchPanel με βάση την επιλεγμένη καρτέλα ---
         private void tabControl1_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (tabControl1.SelectedTab == tabPage2)
@@ -310,28 +246,21 @@ namespace CulturalGuide2026
 
         private void chkUseDate_CheckedChanged(object sender, EventArgs e)
         {
-            // Η μπάρα με τις ημερομηνίες θα εμφανίζεται μόνο αν το κουτάκι είναι τσεκαρισμένο (Checked = true)
             dateTimePicker1.Visible = chkUseDate.Checked;
         }
 
         private void όλεςΟιΕκδηλώσειςToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            // 1. Καθαρίζουμε τα φίλτρα της αναζήτησης για να είναι καθαρό το UI
             comboBox1.SelectedIndex = -1;
             comboBox2.SelectedIndex = -1;
             textBox1.Clear();
-            chkUseDate.Checked = false; // Το νέο CheckBox 
+            chkUseDate.Checked = false;
 
-            // 2. Ζητάμε ΑΠ' ΟΛΕΣ τις εκδηλώσεις από τη βάση (στέλνοντας null στα φίλτρα)
             DataTable allEvents = DatabaseManager.GetFilteredEvents(null, null, null, null);
-
-            // 3. Συνδέουμε τα δεδομένα με τον πίνακα (DataGridView)
             SearchResults.DataSource = allEvents;
             FormatResultsGrid();
 
-            // 4. Ενημερώνουμε το UI για να δείξει το σωστό Tab (ΑΝΑΖΗΤΗΣΗ - ΑΠΟΤΕΛΕΣΜΑΤΑ)
             tabControl1.SelectedTab = tabPage2;
-            searchPanel.Visible = true;
         }
 
         private void Events_FormClosed(object sender, FormClosedEventArgs e)
@@ -341,10 +270,8 @@ namespace CulturalGuide2026
 
         private void SearchResults_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            // Ελέγχουμε ότι δεν πατήσαμε στην επικεφαλίδα (RowIndex = -1)
             if (e.RowIndex >= 0)
             {
-                // ΠΕΡΙΠΤΩΣΗ Α: Πατήσαμε το κουμπί "Αγαπημένα" (AddFav)
                 if (SearchResults.Columns[e.ColumnIndex].Name == "AddFav")
                 {
                     if (SessionManager.CurrentRole == UserRole.Guest)
@@ -355,18 +282,15 @@ namespace CulturalGuide2026
 
                     int eventId = Convert.ToInt32(SearchResults.Rows[e.RowIndex].Cells["Event_id"].Value);
 
-                    // --- ΝΕΟΣ ΕΛΕΓΧΟΣ: Ρωτάμε τη βάση αν υπάρχει ήδη! ---
                     if (DatabaseManager.IsAlreadyFavorite(SessionManager.CurrentUserId, eventId))
                     {
                         MessageBox.Show("Η εκδήλωση βρίσκεται ήδη στα αγαπημένα σας!", "Ενημέρωση", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        return; // Το return διακόπτει τη διαδικασία, άρα αποτρέπει το κρασάρισμα
+                        return;
                     }
-                    // -----------------------------------------------------
 
                     DatabaseManager.AddToFavorites(SessionManager.CurrentUserId, eventId);
                     MessageBox.Show("Η εκδήλωση προστέθηκε στα αγαπημένα!");
                 }
-                // ΠΕΡΙΠΤΩΣΗ Β: Πατήσαμε οπουδήποτε αλλού πάνω στη γραμμή (Παράθυρο Περιγραφής)
                 else
                 {
                     string title = SearchResults.Rows[e.RowIndex].Cells["Title"].Value.ToString();
@@ -374,14 +298,10 @@ namespace CulturalGuide2026
                     string time = SearchResults.Rows[e.RowIndex].Cells["Time"].Value.ToString();
                     string location = SearchResults.Rows[e.RowIndex].Cells["Location"].Value.ToString();
 
-                    // --- ΝΕΑ ΠΡΟΣΘΗΚΗ: Βρίσκουμε το ID της εκδήλωσης και το γράφουμε στο ιστορικό ---
                     int clickedEventId = Convert.ToInt32(SearchResults.Rows[e.RowIndex].Cells["Event_id"].Value);
-                    // Το 2 σημαίνει "Προβολή Εκδήλωσης", και το clickedEventId είναι ποια ακριβώς είδε!
                     DatabaseManager.AddHistoryEntry(SessionManager.CurrentUserId, 2, clickedEventId);
-                    // ---------------------------------------------------------------------------------
 
                     string infoText = $"Χώρος: {location}\nΏρα: {time}\n\nΠεριγραφή:\n{desc}";
-
                     MessageBox.Show(infoText, "Πληροφορίες: " + title, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
@@ -390,13 +310,37 @@ namespace CulturalGuide2026
         private void HelpBtn_Click_1(object sender, EventArgs e)
         {
             HelpForm help = new HelpForm();
-            help.ShowDialog(); // Το ShowDialog την ανοίγει σαν pop-up που πρέπει να κλείσεις για να πας αλλού
+            help.ShowDialog();
+        }
+
+        private void Searchbtn_Click_1(object sender, EventArgs e)
+        {
+            string category = comboBox1.SelectedItem?.ToString();
+            string venue = comboBox2.SelectedItem?.ToString();
+            string keyword = textBox1.Text.Trim();
+            string date = null;
+
+            if (chkUseDate.Checked)
+            {
+                date = dateTimePicker1.Value.ToString("yyyy-MM-dd");
+            }
+
+            DataTable results = DatabaseManager.GetFilteredEvents(category, venue, date, keyword);
+            SearchResults.DataSource = results;
+            FormatResultsGrid();
+
+            if (results.Rows.Count == 0)
+            {
+                MessageBox.Show("Δεν βρέθηκαν αποτελέσματα με αυτά τα κριτήρια.");
+            }
+
+            List<string> criteria = new List<string>();
+            if (!string.IsNullOrEmpty(keyword)) criteria.Add($"Λέξη: '{keyword}'");
+            if (!string.IsNullOrEmpty(category)) criteria.Add($"Κατ: {category}");
+            if (!string.IsNullOrEmpty(venue)) criteria.Add($"Χώρος: {venue}");
+
+            string searchDetails = criteria.Count > 0 ? string.Join(", ", criteria) : "Όλες οι εκδηλώσεις";
+            DatabaseManager.AddHistoryEntry(SessionManager.CurrentUserId, 1, 0, searchDetails);
         }
     }
 }
-            
-           
-            
-        
-    
-

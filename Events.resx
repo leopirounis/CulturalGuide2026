@@ -120,4 +120,11 @@
   <metadata name="EventsmenuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
+  <data name="label5.Text" xml:space="preserve">
+    <value>Ανακαλύψτε τον παλμό της πόλης! Περιηγηθείτε στις πιο συναρπαστικές εκδηλώσεις, θεατρικές παραστάσεις και συναυλίες που έχει να προσφέρει το Ηράκλειο αυτή τη χρονιά.
+
+🔍 Πώς να ξεκινήσετε:
+Επιλέξτε την καρτέλα "ΑΝΑΖΗΤΗΣΗ" παραπάνω για να βρείτε την επόμενη έξοδό σας, ή εξερευνήστε τους Πολιτιστικούς Χώρους από το κεντρικό μενού.
+</value>
+  </data>
 </root>

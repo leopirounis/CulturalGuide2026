@@ -19,5 +19,10 @@ namespace CulturalGuide2026
         {
             this.Close();
         }
+
+        private void ExitBtn_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
     }
 }

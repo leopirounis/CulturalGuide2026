@@ -24,34 +24,64 @@ namespace CulturalGuide2026
             this.Size = new Size(850, 550);
             this.StartPosition = FormStartPosition.CenterScreen;
 
-            // --- ΝΕΟ: Το αόρατο κουτί που δημιουργεί την απόσταση (Padding) ---
+            // --- ΝΕΟ: Δημιουργία του Κάτω Πάνελ και του Κουμπιού Έξοδος ---
+            Panel bottomPanel = new Panel();
+            bottomPanel.Dock = DockStyle.Bottom;
+            bottomPanel.Height = 60;
+            // Του δίνουμε από την αρχή το σωστό πλάτος (850 όλη η φόρμα - 250 το μενού)
+            bottomPanel.Width = 600;
+            bottomPanel.BackColor = Color.White;
+
+            Button exitBtn = new Button();
+            exitBtn.Text = "Έξοδος";
+            exitBtn.Size = new Size(95, 30);
+            exitBtn.BackColor = Color.MidnightBlue;
+            exitBtn.ForeColor = Color.White;
+
+            // Γραμματοσειρά σε Microsoft Sans Serif, μέγεθος 10
+            exitBtn.Font = new Font("Microsoft Sans Serif", 10, FontStyle.Bold);
+
+            exitBtn.FlatStyle = FlatStyle.Flat;
+            exitBtn.Cursor = Cursors.Hand;
+
+            // Τοποθετούμε το κουμπί 20 pixels από δεξιά, και 15 pixels από πάνω για να κεντραριστεί κάθετα
+            exitBtn.Location = new Point(bottomPanel.Width - exitBtn.Width - 20, 15);
+            exitBtn.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
+
+            exitBtn.Click += (sender, e) => Application.Exit();
+
+            bottomPanel.Controls.Add(exitBtn);
+            // -------------------------------------------------------------
+            // -------------------------------------------------------------
+
+            // 2. Το αόρατο κουτί (Padding) και το κείμενο
             Panel textContainer = new Panel();
             textContainer.Dock = DockStyle.Fill;
-            textContainer.Padding = new Padding(30, 20, 30, 20); // Αποστάσεις: Αριστερά 30, Πάνω 20, Δεξιά 30, Κάτω 20
+            textContainer.Padding = new Padding(30, 20, 20, 20);
             textContainer.BackColor = Color.White;
 
-            // 2. Δημιουργία του Πλαισίου Κειμένου (Δεξιά)
             contentTextBox = new RichTextBox();
             contentTextBox.Dock = DockStyle.Fill;
             contentTextBox.ReadOnly = true;
             contentTextBox.BackColor = Color.White;
             contentTextBox.BorderStyle = BorderStyle.None;
 
-            // Βάζουμε το κείμενο μέσα στο "κουτί" που φτιάξαμε
             textContainer.Controls.Add(contentTextBox);
 
             // 3. Δημιουργία του Μενού Κατηγοριών (Αριστερά)
             helpTreeView = new TreeView();
             helpTreeView.Dock = DockStyle.Left;
-            helpTreeView.Width = 255;
+            helpTreeView.Width = 250;
             helpTreeView.Font = new Font("Segoe UI", 12);
             helpTreeView.BackColor = Color.FromArgb(240, 240, 240);
             helpTreeView.ItemHeight = 35;
             helpTreeView.AfterSelect += HelpTreeView_AfterSelect;
 
             // 4. Προσθήκη των στοιχείων στη φόρμα
-            // (ΠΡΟΣΟΧΗ: Η σειρά έχει σημασία για να καταλάβει το πρόγραμμα ποιο πάει αριστερά και ποιο γεμίζει τον χώρο)
+            // (Η σειρά εδώ λέει στο πρόγραμμα πώς να τα τακτοποιήσει στο χώρο!)
             this.Controls.Add(textContainer);
+            this.Controls.Add(bottomPanel);
             this.Controls.Add(helpTreeView);
         }
 
