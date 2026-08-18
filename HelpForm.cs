@@ -8,7 +8,7 @@ namespace CulturalGuide2026
     {
         // Δηλώνουμε τα εργαλεία που θα φτιαχτούν αυτόματα
         private TreeView helpTreeView;
-        private RichTextBox contentTextBox;
+        private RichTextBox contentTextBox; 
 
         public HelpForm()
         {
