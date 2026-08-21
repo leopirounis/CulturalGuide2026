@@ -124,6 +124,7 @@
             // 
             // WelcomePanel
             // 
+            WelcomePanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             WelcomePanel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             WelcomePanel.Controls.Add(HelpButton);
             WelcomePanel.Controls.Add(Aboutbtn);
@@ -132,7 +133,7 @@
             WelcomePanel.ForeColor = SystemColors.GrayText;
             WelcomePanel.Location = new Point(0, 0);
             WelcomePanel.Name = "WelcomePanel";
-            WelcomePanel.Size = new Size(245, 805);
+            WelcomePanel.Size = new Size(253, 801);
             WelcomePanel.TabIndex = 5;
             WelcomePanel.WrapContents = false;
             // 
@@ -185,6 +186,7 @@
             // 
             // menubtn
             // 
+            menubtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             menubtn.BackColor = Color.White;
             menubtn.BackgroundImage = Properties.Resources.menu;
             menubtn.BackgroundImageLayout = ImageLayout.Zoom;
@@ -192,8 +194,8 @@
             menubtn.FlatStyle = FlatStyle.Popup;
             menubtn.Location = new Point(0, 0);
             menubtn.Name = "menubtn";
-            menubtn.Size = new Size(80, 77);
-            menubtn.TabIndex = 6;
+            menubtn.Size = new Size(72, 66);
+            menubtn.TabIndex = 11;
             menubtn.UseVisualStyleBackColor = false;
             menubtn.Click += menubtn_Click;
             // 
@@ -210,9 +212,9 @@
             Controls.Add(WelcomePanel);
             Controls.Add(RegisteredUser);
             Controls.Add(ContinueAsGuest);
-            Controls.Add(subtitle2);
             Controls.Add(Subtitle);
             Controls.Add(Welcome);
+            Controls.Add(subtitle2);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Πολιτιστικός Οδηγός";
