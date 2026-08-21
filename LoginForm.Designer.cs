@@ -45,10 +45,10 @@
             loginImage.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             loginImage.Image = Properties.Resources.loginImange;
             loginImage.Location = new Point(274, 19);
-            loginImage.Margin = new Padding(2, 2, 2, 2);
+            loginImage.Margin = new Padding(2);
             loginImage.Name = "loginImage";
             loginImage.Size = new Size(77, 73);
-            loginImage.SizeMode = PictureBoxSizeMode.StretchImage;
+            loginImage.SizeMode = PictureBoxSizeMode.Zoom;
             loginImage.TabIndex = 0;
             loginImage.TabStop = false;
             // 
@@ -63,6 +63,7 @@
             // 
             // subtitle2
             // 
+            subtitle2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             subtitle2.BackColor = Color.Transparent;
             subtitle2.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             subtitle2.ForeColor = Color.DimGray;
@@ -76,6 +77,7 @@
             // 
             // Username
             // 
+            Username.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             Username.AutoSize = true;
             Username.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Username.ForeColor = Color.DarkGoldenrod;
@@ -88,6 +90,7 @@
             // 
             // Password
             // 
+            Password.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             Password.AutoSize = true;
             Password.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 0);
             Password.ForeColor = Color.DarkGoldenrod;
@@ -100,8 +103,9 @@
             // 
             // User_textBox
             // 
+            User_textBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             User_textBox.Location = new Point(219, 249);
-            User_textBox.Margin = new Padding(2, 2, 2, 2);
+            User_textBox.Margin = new Padding(2);
             User_textBox.Name = "User_textBox";
             User_textBox.PlaceholderText = "Όνομα Χρήστη";
             User_textBox.Size = new Size(195, 27);
@@ -109,8 +113,9 @@
             // 
             // Psswrd_textBox
             // 
+            Psswrd_textBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             Psswrd_textBox.Location = new Point(219, 326);
-            Psswrd_textBox.Margin = new Padding(2, 2, 2, 2);
+            Psswrd_textBox.Margin = new Padding(2);
             Psswrd_textBox.Name = "Psswrd_textBox";
             Psswrd_textBox.PlaceholderText = "Ο κωδικός σας";
             Psswrd_textBox.Size = new Size(195, 27);
@@ -119,12 +124,13 @@
             // 
             // login
             // 
+            login.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             login.BackColor = Color.MidnightBlue;
             login.FlatStyle = FlatStyle.System;
             login.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             login.ForeColor = SystemColors.ButtonFace;
             login.Location = new Point(506, 400);
-            login.Margin = new Padding(2, 2, 2, 2);
+            login.Margin = new Padding(2);
             login.Name = "login";
             login.Size = new Size(111, 32);
             login.TabIndex = 8;
@@ -134,11 +140,12 @@
             // 
             // returntoStart
             // 
+            returntoStart.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             returntoStart.FlatStyle = FlatStyle.Popup;
             returntoStart.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             returntoStart.ForeColor = Color.DarkGoldenrod;
             returntoStart.Location = new Point(15, 400);
-            returntoStart.Margin = new Padding(2, 2, 2, 2);
+            returntoStart.Margin = new Padding(2);
             returntoStart.Name = "returntoStart";
             returntoStart.Size = new Size(227, 32);
             returntoStart.TabIndex = 9;
@@ -161,7 +168,7 @@
             Controls.Add(subtitle2);
             Controls.Add(label1);
             Controls.Add(loginImage);
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             Name = "LoginForm";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Σύνδεση Χρήστη";
