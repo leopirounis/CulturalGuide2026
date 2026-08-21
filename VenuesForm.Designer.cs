@@ -203,6 +203,7 @@
             // 
             // panel1
             // 
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panel1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             panel1.BackColor = Color.WhiteSmoke;
             panel1.Controls.Add(button1);
@@ -210,11 +211,12 @@
             panel1.Controls.Add(nkpictureBox);
             panel1.Location = new Point(3, 64);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1740, 885);
+            panel1.Size = new Size(1702, 706);
             panel1.TabIndex = 0;
             // 
             // button1
             // 
+            button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             button1.AutoSize = true;
             button1.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             button1.Font = new Font("Microsoft Sans Serif", 10.875F);
@@ -230,6 +232,7 @@
             // 
             // textBox1
             // 
+            textBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             textBox1.BackColor = Color.White;
             textBox1.Font = new Font("Microsoft Sans Serif", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 161);
             textBox1.Location = new Point(770, 109);
@@ -277,6 +280,7 @@
             // 
             // button2
             // 
+            button2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             button2.AutoSize = true;
             button2.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             button2.Font = new Font("Microsoft Sans Serif", 10.875F);
@@ -303,6 +307,7 @@
             // 
             // textBox2
             // 
+            textBox2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             textBox2.BackColor = Color.White;
             textBox2.Font = new Font("Microsoft Sans Serif", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 161);
             textBox2.Location = new Point(707, 253);
@@ -338,6 +343,7 @@
             // 
             // button3
             // 
+            button3.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             button3.AutoSize = true;
             button3.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             button3.Font = new Font("Microsoft Sans Serif", 10.875F);
@@ -364,6 +370,7 @@
             // 
             // textBox3
             // 
+            textBox3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             textBox3.BackColor = Color.White;
             textBox3.Font = new Font("Microsoft Sans Serif", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 161);
             textBox3.Location = new Point(800, 155);
@@ -399,6 +406,7 @@
             // 
             // button4
             // 
+            button4.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             button4.AutoSize = true;
             button4.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             button4.Font = new Font("Microsoft Sans Serif", 10.875F);
@@ -425,6 +433,7 @@
             // 
             // textBox4
             // 
+            textBox4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             textBox4.BackColor = Color.White;
             textBox4.Font = new Font("Microsoft Sans Serif", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 161);
             textBox4.Location = new Point(804, 248);
@@ -444,7 +453,7 @@
             Controls.Add(venuetabs);
             MainMenuStrip = menuStrip1;
             Name = "VenuesForm";
-            Text = "VenuesForm";
+            Text = "Πολιτιστικοί Χώροι";
             buttonpanel.ResumeLayout(false);
             buttonpanel.PerformLayout();
             menuStrip1.ResumeLayout(false);
