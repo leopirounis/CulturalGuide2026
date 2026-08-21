@@ -45,56 +45,57 @@
             // 
             // Welcome
             // 
+            Welcome.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             Welcome.AutoSize = true;
             Welcome.BackColor = Color.Linen;
             Welcome.BorderStyle = BorderStyle.Fixed3D;
             Welcome.FlatStyle = FlatStyle.Popup;
             Welcome.Font = new Font("Microsoft Sans Serif", 11.999999F, FontStyle.Bold, GraphicsUnit.Point, 161);
             Welcome.ForeColor = Color.Tan;
-            Welcome.Location = new Point(273, 41);
-            Welcome.Margin = new Padding(2, 0, 2, 0);
+            Welcome.Location = new Point(444, 66);
             Welcome.Name = "Welcome";
-            Welcome.Size = new Size(173, 27);
+            Welcome.Size = new Size(279, 39);
             Welcome.TabIndex = 0;
             Welcome.Text = "Καλώς Ήλθατε  ";
             Welcome.TextAlign = ContentAlignment.TopCenter;
             // 
             // Subtitle
             // 
+            Subtitle.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            Subtitle.AutoSize = true;
             Subtitle.BackColor = Color.Transparent;
             Subtitle.Font = new Font("Microsoft Sans Serif", 13.875F, FontStyle.Bold, GraphicsUnit.Point, 161);
             Subtitle.ForeColor = Color.Transparent;
-            Subtitle.Location = new Point(182, 94);
-            Subtitle.Margin = new Padding(2, 0, 2, 0);
+            Subtitle.Location = new Point(296, 150);
             Subtitle.Name = "Subtitle";
-            Subtitle.Size = new Size(329, 114);
+            Subtitle.Size = new Size(734, 42);
             Subtitle.TabIndex = 1;
             Subtitle.Text = "Πολιτιστικός Οδηγός Ηρακλείου Κρήτης";
             Subtitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // subtitle2
             // 
+            subtitle2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             subtitle2.BackColor = Color.Transparent;
             subtitle2.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             subtitle2.ForeColor = Color.White;
-            subtitle2.Location = new Point(81, 218);
-            subtitle2.Margin = new Padding(2, 0, 2, 0);
+            subtitle2.Location = new Point(132, 349);
             subtitle2.Name = "subtitle2";
-            subtitle2.Size = new Size(546, 116);
+            subtitle2.Size = new Size(879, 177);
             subtitle2.TabIndex = 2;
             subtitle2.Text = "Ανακαλύψτε την τέχνη και τις εκδηλώσειες που διαμορφώνονυν την πολιτιστική ταυτότητα της πόλης μας";
             subtitle2.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // ContinueAsGuest
             // 
+            ContinueAsGuest.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             ContinueAsGuest.BackColor = Color.MidnightBlue;
             ContinueAsGuest.FlatStyle = FlatStyle.Popup;
             ContinueAsGuest.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 161);
             ContinueAsGuest.ForeColor = SystemColors.ButtonFace;
-            ContinueAsGuest.Location = new Point(387, 344);
-            ContinueAsGuest.Margin = new Padding(2);
+            ContinueAsGuest.Location = new Point(629, 550);
             ContinueAsGuest.Name = "ContinueAsGuest";
-            ContinueAsGuest.Size = new Size(222, 34);
+            ContinueAsGuest.Size = new Size(351, 59);
             ContinueAsGuest.TabIndex = 3;
             ContinueAsGuest.Text = "Συνέχεια ως Επισκέπτης";
             ContinueAsGuest.UseVisualStyleBackColor = false;
@@ -102,14 +103,14 @@
             // 
             // RegisteredUser
             // 
+            RegisteredUser.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             RegisteredUser.BackColor = Color.Snow;
             RegisteredUser.FlatStyle = FlatStyle.Popup;
             RegisteredUser.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Regular, GraphicsUnit.Point, 161);
             RegisteredUser.ForeColor = Color.Black;
-            RegisteredUser.Location = new Point(124, 344);
-            RegisteredUser.Margin = new Padding(2);
+            RegisteredUser.Location = new Point(202, 550);
             RegisteredUser.Name = "RegisteredUser";
-            RegisteredUser.Size = new Size(222, 34);
+            RegisteredUser.Size = new Size(362, 59);
             RegisteredUser.TabIndex = 4;
             RegisteredUser.Text = "Σύνδεση Μέλους";
             RegisteredUser.UseVisualStyleBackColor = false;
@@ -123,15 +124,15 @@
             // 
             // WelcomePanel
             // 
+            WelcomePanel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             WelcomePanel.Controls.Add(HelpButton);
             WelcomePanel.Controls.Add(Aboutbtn);
             WelcomePanel.Controls.Add(ExitBtn);
             WelcomePanel.FlowDirection = FlowDirection.TopDown;
             WelcomePanel.ForeColor = SystemColors.GrayText;
             WelcomePanel.Location = new Point(0, 0);
-            WelcomePanel.Margin = new Padding(2);
             WelcomePanel.Name = "WelcomePanel";
-            WelcomePanel.Size = new Size(178, 508);
+            WelcomePanel.Size = new Size(245, 805);
             WelcomePanel.TabIndex = 5;
             WelcomePanel.WrapContents = false;
             // 
@@ -147,7 +148,7 @@
             HelpButton.Location = new Point(0, 0);
             HelpButton.Margin = new Padding(0);
             HelpButton.Name = "HelpButton";
-            HelpButton.Size = new Size(150, 31);
+            HelpButton.Size = new Size(244, 66);
             HelpButton.TabIndex = 1;
             HelpButton.Text = "Help";
             HelpButton.UseVisualStyleBackColor = false;
@@ -159,10 +160,9 @@
             Aboutbtn.FlatAppearance.BorderSize = 0;
             Aboutbtn.FlatAppearance.MouseOverBackColor = Color.Linen;
             Aboutbtn.FlatStyle = FlatStyle.Flat;
-            Aboutbtn.Location = new Point(2, 33);
-            Aboutbtn.Margin = new Padding(2);
+            Aboutbtn.Location = new Point(3, 69);
             Aboutbtn.Name = "Aboutbtn";
-            Aboutbtn.Size = new Size(146, 30);
+            Aboutbtn.Size = new Size(237, 67);
             Aboutbtn.TabIndex = 2;
             Aboutbtn.Text = "About";
             Aboutbtn.UseVisualStyleBackColor = true;
@@ -175,10 +175,9 @@
             ExitBtn.FlatAppearance.MouseOverBackColor = Color.Linen;
             ExitBtn.FlatStyle = FlatStyle.Flat;
             ExitBtn.ForeColor = Color.Transparent;
-            ExitBtn.Location = new Point(2, 67);
-            ExitBtn.Margin = new Padding(2);
+            ExitBtn.Location = new Point(3, 142);
             ExitBtn.Name = "ExitBtn";
-            ExitBtn.Size = new Size(146, 29);
+            ExitBtn.Size = new Size(237, 46);
             ExitBtn.TabIndex = 3;
             ExitBtn.Text = "Exit";
             ExitBtn.UseVisualStyleBackColor = false;
@@ -187,24 +186,26 @@
             // menubtn
             // 
             menubtn.BackColor = Color.White;
+            menubtn.BackgroundImage = Properties.Resources.menu;
+            menubtn.BackgroundImageLayout = ImageLayout.Zoom;
             menubtn.FlatAppearance.BorderSize = 0;
             menubtn.FlatStyle = FlatStyle.Popup;
-            menubtn.Image = Properties.Resources.menu;
-            menubtn.Location = new Point(637, 11);
-            menubtn.Margin = new Padding(2);
+            menubtn.Location = new Point(0, 0);
             menubtn.Name = "menubtn";
-            menubtn.Size = new Size(74, 57);
+            menubtn.Size = new Size(80, 77);
             menubtn.TabIndex = 6;
             menubtn.UseVisualStyleBackColor = false;
             menubtn.Click += menubtn_Click;
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoSize = true;
+            AutoSizeMode = AutoSizeMode.GrowAndShrink;
             BackgroundImage = Properties.Resources.liontariaHer1;
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(722, 508);
+            ClientSize = new Size(1165, 804);
             Controls.Add(menubtn);
             Controls.Add(WelcomePanel);
             Controls.Add(RegisteredUser);
@@ -212,7 +213,6 @@
             Controls.Add(subtitle2);
             Controls.Add(Subtitle);
             Controls.Add(Welcome);
-            Margin = new Padding(2);
             Name = "MainForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Πολιτιστικός Οδηγός";
