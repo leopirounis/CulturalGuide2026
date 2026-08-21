@@ -432,22 +432,23 @@
             // 
             // label5
             // 
+            label5.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             label5.Font = new Font("Segoe UI", 15F);
             label5.ForeColor = Color.MidnightBlue;
             label5.Location = new Point(3, 157);
             label5.Name = "label5";
-            label5.Size = new Size(967, 323);
+            label5.Size = new Size(632, 334);
             label5.TabIndex = 1;
             label5.Text = resources.GetString("label5.Text");
             // 
             // label4
             // 
-            label4.AutoSize = true;
+            label4.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             label4.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.MidnightBlue;
             label4.Location = new Point(1, 15);
             label4.Name = "label4";
-            label4.Size = new Size(833, 41);
+            label4.Size = new Size(621, 142);
             label4.TabIndex = 0;
             label4.Text = "Καλώς ήρθατε στον Πολιτιστικό Οδηγό Ηρακλείου 2026!";
             // 
@@ -477,7 +478,6 @@
             ((System.ComponentModel.ISupportInitialize)SearchResults).EndInit();
             tabControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
-            tabPage1.PerformLayout();
             ResumeLayout(false);
         }
 
