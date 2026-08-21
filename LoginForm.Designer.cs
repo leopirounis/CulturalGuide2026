@@ -44,7 +44,7 @@
             // 
             loginImage.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
             loginImage.Image = Properties.Resources.loginImange;
-            loginImage.Location = new Point(274, 19);
+            loginImage.Location = new Point(276, 34);
             loginImage.Margin = new Padding(2);
             loginImage.Name = "loginImage";
             loginImage.Size = new Size(77, 73);
@@ -64,13 +64,14 @@
             // subtitle2
             // 
             subtitle2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
+            subtitle2.AutoSize = true;
             subtitle2.BackColor = Color.Transparent;
             subtitle2.Font = new Font("Microsoft Sans Serif", 10.125F, FontStyle.Bold, GraphicsUnit.Point, 161);
             subtitle2.ForeColor = Color.DimGray;
-            subtitle2.Location = new Point(164, 94);
+            subtitle2.Location = new Point(107, 156);
             subtitle2.Margin = new Padding(2, 0, 2, 0);
             subtitle2.Name = "subtitle2";
-            subtitle2.Size = new Size(315, 144);
+            subtitle2.Size = new Size(437, 20);
             subtitle2.TabIndex = 3;
             subtitle2.Text = "Καλώς ήλθατε στον ψηφιακό πολιτιστικό οδηγό σας";
             subtitle2.TextAlign = ContentAlignment.MiddleCenter;
