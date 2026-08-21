@@ -42,13 +42,13 @@
             // 
             // loginImage
             // 
-            loginImage.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
+            loginImage.Anchor = AnchorStyles.None;
             loginImage.Image = Properties.Resources.loginImange;
             loginImage.Location = new Point(276, 34);
             loginImage.Margin = new Padding(2);
             loginImage.Name = "loginImage";
             loginImage.Size = new Size(77, 73);
-            loginImage.SizeMode = PictureBoxSizeMode.Zoom;
+            loginImage.SizeMode = PictureBoxSizeMode.StretchImage;
             loginImage.TabIndex = 0;
             loginImage.TabStop = false;
             // 
